@@ -1,3 +1,3 @@
 Welcome to the genieacs wiki!
 
-[[Troubleshooting|Troubleshooting GenieACS/GenieACS-GUI]]
+[[Troubleshooting|Troubleshooting GenieACS/GenieACS-GUI/MongoDB]]
