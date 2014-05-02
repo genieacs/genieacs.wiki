@@ -1,1 +1,4 @@
-tbd.
+This article is centered around troubleshooting diffenrent problems with genieacs/genieacs-gui or the other underlying and needed programs.
+
+'''MongoDB'''
+
