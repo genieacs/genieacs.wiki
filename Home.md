@@ -1,3 +1,3 @@
 Welcome to the genieacs wiki!
 
-[[Troubleshooting|Troubleshooting problems]]
+[[https://github.com/zaidka/genieacs/wiki/Troubleshooting|Troubleshooting problems]]
