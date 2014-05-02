@@ -47,4 +47,4 @@ sudo chown -R mongodb:mongodb /var/lib/mongodb/
 sudo -u mongodb mongod --repair --dbpath /var/lib/mongodb/
 </pre>
 
-After using the repair function, MongoDB should be available again and genieacs-cwmp should start-up normally 
+After using the repair function, MongoDB should be available again and genieacs-cwmp should start-up normal. 
