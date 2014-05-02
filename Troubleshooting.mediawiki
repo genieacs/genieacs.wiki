@@ -1,4 +1,4 @@
-This article is centered around troubleshooting diffenrent problems with genieacs/genieacs-gui or the other underlying and needed programs.
+This article is centered around troubleshooting different problems with genieacs/genieacs-gui or the other underlying and needed programs.
 
 '''MongoDB'''
 
@@ -26,7 +26,7 @@ TypeError: Cannot call method 'collection' of null
     at process._tickCallback (node.js:415:13)
 </pre>
 
-Cause for this behaviour is an unclean close of MongoDB and after that MongoDB can't be started anymore. For the "repository version" of MongoDB the path for all the database is '''''/var/lib/mongodb/'''''
+Cause for this behaviour is an unclean close of MongoDB and after that MongoDB can't be started anymore. For the "repository version" of MongoDB the path for all the database is '''''/var/lib/mongodb/''''':
 
 <pre>
 freetz@freetz-linux:~$ cd /var/lib/mongodb
@@ -40,11 +40,11 @@ drwxr-xr-x 49 root    root        4096 Apr 25 17:20 ..
 drwxr-xr-x  2 mongodb nogroup     4096 Mai  1 07:29 _tmp
 </pre>
 
-To resolve this issue, set the two following commands
+It's visible that all the files have no group allocation. To resolve this issue, set the two following commands:
 
 <pre>
 sudo chown -R mongodb:mongodb /var/lib/mongodb/
 sudo -u mongodb mongod --repair --dbpath /var/lib/mongodb/
 </pre>
 
-After using the repair function, MongoDB should be available again and genieacs-cwmp should start-up normal. 
+Now, MongoDB should be available again and genieacs-cwmp should start-up normal. For further information use this external [http://askubuntu.com/questions/175406/mongodb-suddenly-stopped-working-today-12-04 link]. 
