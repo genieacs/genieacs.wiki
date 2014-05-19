@@ -1,6 +1,6 @@
 Beside the the installation guide on the main page, here is a guide to install GenieACS off a freshly installed Ubuntu 14.04 LTS. The guide applies to Ubuntu in a Virtual Box as to a native install. The guide ist mostly based on a similar guide at http://tr069.wordpress.com/2014/03/26/installing-genieacs-on-precise-pangolin/, with some minor adjustments.
 
-First you should install the following prequisites
+## First you should install the following prequisites
 
 > apt-get install g++ zlib1g-dev libssl-dev build-essential openssl libreadline6 libreadline6-dev zlib1g libsqlite3-0 libsqlite3-dev sqlite libxml2 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion tcl git
 
@@ -39,7 +39,7 @@ I didn't used the one from their website, used the version from the ubuntu repos
 > sudo apt-get update<br/>
 > sudo apt-get install mongodb-org<br/>
 
-Install GenieACS itself:
+## Install GenieACS itself:
 
 I installed GenieACS into my home directory, most of the guides I saw (Zaid advices that too) said /opt. I did install from the Git
 
@@ -47,7 +47,7 @@ I installed GenieACS into my home directory, most of the guides I saw (Zaid advi
 > cd genieacs<br/>
 > npm install<br/>
 
-Install GenieACS-GUI:
+## Install GenieACS-GUI:
 
 > git clone https://github.com/zaidka/genieacs-gui<br/>
 > cd genieacs-gui<br/>
