@@ -1,5 +1,4 @@
 Welcome to the genieacs wiki!
 
-[[Installation|Install Guide]]
-
+[[Installation|Installation Guide]]<br/>
 [[Troubleshooting|Troubleshooting GenieACS/GenieACS-GUI/MongoDB]]
