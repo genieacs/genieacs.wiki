@@ -1,4 +1,4 @@
-Beside the the installation guide on the main page, here is a guide to install GenieACS off a freshly installed Ubuntu 14.04 LTS. The guide applies to Ubuntu in a Virtual Box as to a native install. The guide ist mostly based on a similar guide at http://tr069.wordpress.com/2014/03/26/installing-genieacs-on-precise-pangolin/, with some minor adjustments.
+Beside the installation guide on the main page, here is a guide to install GenieACS off a freshly installed Ubuntu 14.04 LTS, be it on a virtual box or within a full Ubuntu OS install. The guide ist mostly based on a similar guide at [tr069.wordpress.com](http://tr069.wordpress.com/2014/03/26/installing-genieacs-on-precise-pangolin/), with some minor adjustments.
 
 ### Prequisites and basic components
 
