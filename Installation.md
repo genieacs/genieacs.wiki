@@ -4,3 +4,11 @@ First you should install the following prequisites
 
 > apt-get install g++ zlib1g-dev libssl-dev build-essential openssl libreadline6 libreadline6-dev zlib1g libsqlite3-0 libsqlite3-dev sqlite libxml2 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion tcl git
 
+After installing all the prequisites, you then should get the latest source code for the necessary components.
+
+# [Ruby](https://www.ruby-lang.org/en/downloads/):
+> tar -zxvf *.tar.gz
+> cd rub-2.1.2
+> ./configure
+> make
+
