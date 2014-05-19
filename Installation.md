@@ -15,7 +15,7 @@ After installing all the prequisites, you then should get the latest source code
 > gem install rails<br/>
 > gem install bundle --pre<br/>
 
-If an error with readline occurs while the "make" step, see [Readline Patch] (https://github.com/sstephenson/ruby-build/issues/526#issuecomment-37932244). Even if it's intended for Ruby 2.1.1, it should work with Rube 2.1.2 too.
+If an error with readline occurs while the "make" step, see here for a [Readline Patch] (https://github.com/sstephenson/ruby-build/issues/526#issuecomment-37932244). Even if it's intended for Ruby 2.1.1, it should work with Ruby 2.1.2 too.
 
 [Node.js](http://nodejs.org/download/):
 > tar -zxvf *.tar.gz<br/>
@@ -38,4 +38,18 @@ I didn't used the one from their website, used the version from the ubuntu repos
 > echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list<br/>
 > sudo apt-get update<br/>
 > sudo apt-get install mongodb-org<br/>
+
+Install GenieACS itself:
+
+I installed GenieACS into my home directory, most of the guides I saw (Zaid advices that too) said /opt. I did install from the Git
+
+> git clone https://github.com/zaidka/genieacs.git<br/>
+> cd genieacs<br/>
+> npm install<br/>
+
+Install GenieACS-GUI:
+
+> git clone https://github.com/zaidka/genieacs-gui<br/>
+> cd genieacs-gui<br/>
+> bundle<br>
 
