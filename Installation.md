@@ -13,5 +13,8 @@ After installing all the prequisites, you then should get the latest source code
 > make<br/>
 > make install<br/>
 > gem install rails<br/>
-> gem install bundle<br/>
+> gem install bundle --pre<br/>
+
+If an error with readline occurs while the "make" step, see https://github.com/sstephenson/ruby-build/issues/526
+
 
