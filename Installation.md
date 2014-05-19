@@ -7,7 +7,7 @@ First you should install the following prequisites
 After installing all the prequisites, you then should get the latest source code for the necessary components.
 
 [Ruby](https://www.ruby-lang.org/en/downloads/):
-* tar -zxvf *.tar.gz
+> tar -zxvf *.tar.gz<br/>
 * cd rub-2.1.2
 + ./configure
 - make
