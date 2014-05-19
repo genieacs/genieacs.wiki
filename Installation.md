@@ -55,3 +55,4 @@ I installed GenieACS into my home directory, most of the guides I saw (Zaid advi
 > cd genieacs-gui<br/>
 > bundle<br>
 
+After all those steps GenieACS and it's GUI should be installed properly and is ready for the first start.
