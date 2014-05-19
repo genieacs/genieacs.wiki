@@ -2,6 +2,6 @@ Beside the the installation guide on the main page, here is a guide to install G
 
 First you should install the following prequisites
 
-<div style="background-color: cyan; border-style: dashed;">
+<pre width="80%">
 apt-get install g++ zlib1g-dev libssl-dev build-essential openssl libreadline6 libreadline6-dev zlib1g libsqlite3-0 libsqlite3-dev sqlite libxml2 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion tcl git
-</div>
+</pre>
