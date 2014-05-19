@@ -18,24 +18,24 @@ After installing all the prequisites, you then should get the latest source code
 If an error with readline occurs while the "make" step, see [Readline Patch] (https://github.com/sstephenson/ruby-build/issues/526#issuecomment-37932244). Even if it's intended for Ruby 2.1.1, it should work with Rube 2.1.2 too.
 
 [Node.js](http://nodejs.org/download/):
-> tar -zxvf *.tar.gz
-> cd node-v0.10.28
-> ./configure
-> make
-> make install
+> tar -zxvf *.tar.gz<br/>
+> cd node-v0.10.28<br/>
+> ./configure<br/>
+> make<br/>
+> make install<br/>
 
-[Redis](http://redis.io/download)
-> tar -zxvf *.tar.gz
-> cd redis-2.8.9
-> make
-> make test
-> make install
+[Redis](http://redis.io/download):
+> tar -zxvf *.tar.gz<br/>
+> cd redis-2.8.9<br/>
+> make<br/>
+> make test<br/>
+> make install<br/>
 
-[MongoDB](http://www.mongodb.org/downloads)
+[MongoDB](http://www.mongodb.org/downloads):
 I didn't used the one from their website, used the version from the ubuntu repository
 
-> sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-> echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-> sudo apt-get update
-> sudo apt-get install mongodb-org
+> sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10<br/>
+> echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list<br/>
+> sudo apt-get update<br/>
+> sudo apt-get install mongodb-org<br/>
 
