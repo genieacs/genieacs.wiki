@@ -9,6 +9,6 @@ After installing all the prequisites, you then should get the latest source code
 [Ruby](https://www.ruby-lang.org/en/downloads/):
 * tar -zxvf *.tar.gz
 * cd rub-2.1.2
-> ./configure
-> make
++ ./configure
+- make
 
