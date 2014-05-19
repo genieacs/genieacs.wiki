@@ -41,6 +41,7 @@ I didn't used the one from their website, used the version from the ubuntu repos
 > sudo apt-get update<br/>
 > sudo apt-get install mongodb-org<br/>
 
+
 ### Install GenieACS itself:
 
 I installed GenieACS into my home directory, most of the guides I saw (Zaid advices that too) said /opt. I did install from the Git
@@ -48,6 +49,7 @@ I installed GenieACS into my home directory, most of the guides I saw (Zaid advi
 > git clone https://github.com/zaidka/genieacs.git<br/>
 > cd genieacs<br/>
 > npm install<br/>
+
 
 ### Install GenieACS-GUI:
 
