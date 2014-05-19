@@ -15,6 +15,6 @@ After installing all the prequisites, you then should get the latest source code
 > gem install rails<br/>
 > gem install bundle --pre<br/>
 
-If an error with readline occurs while the "make" step, see https://github.com/sstephenson/ruby-build/issues/526
+If an error with readline occurs while the "make" step, see [Readline Patch] (https://github.com/sstephenson/ruby-build/issues/526#issuecomment-37932244). Even if it's intended for Ruby 2.1.1, it should work with Rube 2.1.2 too.
 
 
