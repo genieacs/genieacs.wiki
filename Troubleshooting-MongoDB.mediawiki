@@ -1,8 +1,4 @@
-This article is centered around troubleshooting different problems with genieacs/genieacs-gui or the other underlying and needed programs.
-
-'''MongoDB'''
-
-If you, like I did, use the MongoDB from the Ubuntu repository instead of the latest version from their [https://www.mongodb.org/ website], it's possible you run into the following problem. While starting up genieacs-cwmp the following error is thrown:
+If you, like I did, used the MongoDB from the Ubuntu repository instead of the latest version from their [https://www.mongodb.org/ website], it's possible you run into the following problem. While starting up genieacs-cwmp the following error is thrown:
 
 <pre>
 freetz@freetz-linux:~$: ./genieacs/bin/genieacs-cwmp
