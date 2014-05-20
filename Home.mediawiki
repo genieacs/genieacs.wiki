@@ -1,6 +1,6 @@
 Welcome to the genieacs wiki!
 == 
-<b>Installation</b>
+'''Installation'''
 
 [https://github.com/zaidka/genieacs#getting-started Installation]<br/>
 [[Installation Ubuntu|Installation guide for Ubuntu 14.04]]<br/>
