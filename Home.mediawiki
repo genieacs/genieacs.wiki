@@ -1,4 +1,4 @@
 Welcome to the genieacs wiki!
-===
+== Installation
 [[Installation|Alternative Installation Guide (Ubuntu 14.04)]]<br/>
 [[Troubleshooting|Troubleshooting GenieACS/GenieACS-GUI/MongoDB]]
