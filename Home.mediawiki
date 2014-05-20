@@ -1,11 +1,10 @@
-Welcome to the genieacs wiki!
-
+Welcome to the GenieACS wiki!
+<br/>
 '''Installation'''
 
 [https://github.com/zaidka/genieacs#getting-started Installation]<br/>
 [[Installation Ubuntu|Installation guide for Ubuntu 14.04]]<br/>
-
-
+<br/>
 '''Troubleshooting'''
 
 [[Troubleshooting GenieACS|Troubleshooting GenieACS]]<br/>
