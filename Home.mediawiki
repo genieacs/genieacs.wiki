@@ -8,5 +8,5 @@ Welcome to the genieacs wiki!
 == 
 '''Troubleshooting'''
 
-[[Troubleshooting|Troubleshooting GenieACS]]<br/>
+[[Troubleshooting GenieACS|Troubleshooting GenieACS]]<br/>
 [[Troubleshooting MongoDB|Troubleshooting MongoDB]]<br/>
