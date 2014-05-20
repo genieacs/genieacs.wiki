@@ -1,7 +1,9 @@
 Welcome to the genieacs wiki!
-== Installation
+== 
+<b>Installation</b>
 [https://github.com/zaidka/genieacs#getting-started Installation]<br/>
 [[Installation Ubuntu|Installation for Ubuntu 14.04]]<br/>
 
-== Troubleshooting
+== 
+<b>Troubleshooting</b>
 [[Troubleshooting|Troubleshooting GenieACS/GenieACS-GUI/MongoDB]]
