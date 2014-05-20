@@ -6,6 +6,7 @@ Welcome to the genieacs wiki!
 [[Installation Ubuntu|Installation guide for Ubuntu 14.04]]<br/>
 
 == 
-<b>Troubleshooting</b>
+'''Troubleshooting'''
 
 [[Troubleshooting|Troubleshooting GenieACS/MongoDB]]
+[[Troubleshooting|Troubleshooting MongoDB]]
