@@ -8,11 +8,11 @@ Welcome to the GenieACS wiki!
 <br/>
 '''GenieACS-GUI + Modifications'''
 
-[[GenieACS-GUI Home|Home-Tab]]<br/>
-[[GenieACS-GUI Devices|Devices-Tab]]<br/>
-[[GenieACS-GUI Faults|Faults-Tab]]<br/>
-[[GenieACS-GUI Presets|Presets-Tab]]<br/>
-[[GenieACS-GUI Files|Files-Tab]]<br/>
+[[GenieACS-GUI Home|Tab - Home]]<br/>
+[[GenieACS-GUI Devices|Tab - Devices]]<br/>
+[[GenieACS-GUI Faults|Tab - Faults]]<br/>
+[[GenieACS-GUI Presets|Tab - Presets]]<br/>
+[[GenieACS-GUI Files|Tab - Files]]<br/>
 
 '''Troubleshooting'''
 
