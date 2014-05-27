@@ -80,7 +80,7 @@ These are the default values in this config file. See the table for a more detai
     </tr>
     <tr>
         <td>DEBUG_DEVICES</td>
-        <td width="75%">Activates a protocol dump for a specified cpe. Dumps can be found in the <i>debug</i> folder<br><br>You have to fill a string, consisting of OUI-Product class-Serial Number, here and set it <i>true</i> or <i>false</i>, for example <i>"DEBUG_DEVICES" : {"00AA11-VDSL_GATEWAY_123456789 : true}</i>.<br/>If you like to dumps from multiple cpes, than you have to insert multiple strings, for example <i>"DEBUG_DEVICES" : {"00AA11-VDSL_GATEWAY_123456789 : true , "AABBCC-ADSL_GATEWAY_CPE-987654321 : true}</i> </td>
+        <td width="75%">Activates a protocol dump for a specified cpe. Dumps can be found in the <i>debug</i> folder<br><br>You must fill a string, consisting of OUI-Product class-Serial Number, here and set it either <i>true</i> or <i>false</i>, for example <i>"DEBUG_DEVICES" : {"00AA11-VDSL_GATEWAY_123456789 : true}</i>.<br><br>If you like to dumps from multiple cpes, than you have to insert multiple strings, for example <i>"DEBUG_DEVICES" : {"00AA11-VDSL_GATEWAY_123456789 : true , "AABBCC-ADSL_GATEWAY_CPE-987654321 : true}</i> </td>
     </tr>
 </table>
 
