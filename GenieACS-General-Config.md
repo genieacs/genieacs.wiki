@@ -35,15 +35,15 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>REDIS_SOCKET</td>
-        <td width="75%"></td>
+        <td width="75%">Accept connections on the specified socket, default is 6379</td>
     </tr>
     <tr>
         <td>ACS_INTERFACE</td>
-        <td width="75%"></td>
+        <td width="75%">Binds genieacs-cwmp to specified interface. If 0.0.0.0 is chosen, genieacs-cwmp listens to all available interfaces</td>
     </tr>
     <tr>
         <td>ACS_PORT</td>
-        <td width="75%"></td>
+        <td width="75%">Accept (HTTP) connections on the specified socket, default is 7547</td>
     </tr>
     <tr>
         <td>ACS_HTTPS_INTERFACE</td>
@@ -51,23 +51,23 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>ACS_HTTPS_PORT</td>
-        <td width="75%"></td>
+        <td width="75%">Accept (HTTPS) connections on the specified socket, default is 7548. A valid certificate is mandatory, see tbd.</td>
     </tr>
     <tr>
         <td>API_INTERFACE</td>
-        <td width="75%"></td>
+        <td width="75%">Binds genieacs-nbi to specified interface. If 0.0.0.0 is chosen, genieacs-nbilistens to all available interfaces</td>
     </tr>
     <tr>
         <td>API_PORT</td>
-        <td width="75%"></td>
+        <td width="75%">Accept connections on the specified socket, default is 7557</td>
     </tr>
     <tr>
         <td>FILES_INTERFACE</td>
-        <td width="75%"></td>
+        <td width="75%">Binds genieacs-fs to specified interface. If 0.0.0.0 is chosen, genieacs-fs listens to all available interfaces</td>
     </tr>
     <tr>
         <td>FILES_PORT</td>
-        <td width="75%"></td>
+        <td width="75%">Accept file transfer connections on the specified socket, default is 7567</td>
     </tr>
     <tr>
         <td>FILES_IP</td>
