@@ -31,7 +31,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>MONGODB_SOCKET</td>
-        <td width="75%"></td>
+        <td width="75%">Defines the MongoDB socket file path and name</td>
     </tr>
     <tr>
         <td>REDIS_SOCKET</td>
@@ -47,7 +47,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>ACS_HTTPS_INTERFACE</td>
-        <td width="75%"></td>
+        <td width="75%">Binds genieacs-cwmp to specified interface for SSL/HTTPS. If 0.0.0.0 is chosen, it listens to all available interfaces</td>
     </tr>
     <tr>
         <td>ACS_HTTPS_PORT</td>
