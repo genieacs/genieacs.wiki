@@ -8,8 +8,10 @@ Welcome to the GenieACS wiki!
 <br/>
 '''GenieACS - Configuration'''
 <br/>
-'''GenieACS-GUI:'''
+<br/>
+'''GenieACS-GUI:'''<br/>
 General Overview<br/>
+<br/>
 [[GenieACS-GUI Home|Tab - Home]]<br/>
 [[GenieACS-GUI Devices|Tab - Devices]]<br/>
 [[GenieACS-GUI Faults|Tab - Faults]]<br/>
