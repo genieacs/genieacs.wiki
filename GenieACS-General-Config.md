@@ -27,7 +27,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>DATABASE_NAME</td>
-        <td width="75%">Defines the name under which all data is stored in MongoDB</td>
+        <td width="75%">Defines the database name under which all data is stored in MongoDB</td>
     </tr>
     <tr>
         <td>MONGODB_SOCKET</td>
