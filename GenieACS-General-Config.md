@@ -19,7 +19,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
 }
 </pre>
 
-<table>
+<table width="50%">
     <tr>
         <th>Parameter</td>
         <th>Description</td>
