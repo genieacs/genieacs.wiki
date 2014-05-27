@@ -39,7 +39,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>ACS_INTERFACE</td>
-        <td width="75%">Binds genieacs-cwmp to specified interface. If 0.0.0.0 is chosen, genieacs-cwmp listens to all available interfaces</td>
+        <td width="75%">Binds genieacs-cwmp to specified interface. If <i>0.0.0.0</i> is chosen, genieacs-cwmp listens to all available interfaces</td>
     </tr>
     <tr>
         <td>ACS_PORT</td>
