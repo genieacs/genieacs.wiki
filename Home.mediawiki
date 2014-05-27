@@ -6,8 +6,10 @@ Welcome to the GenieACS wiki!
 [https://github.com/zaidka/genieacs#getting-started Installation]<br/>
 [[Installation Ubuntu|Installation guide Ubuntu 14.04]]<br/>
 <br/>
-'''GenieACS-GUI + Modifications'''
-
+'''GenieACS - Configuration'''
+<br/>
+'''GenieACS-GUI:'''
+''''General Overview''''
 [[GenieACS-GUI Home|Tab - Home]]<br/>
 [[GenieACS-GUI Devices|Tab - Devices]]<br/>
 [[GenieACS-GUI Faults|Tab - Faults]]<br/>
