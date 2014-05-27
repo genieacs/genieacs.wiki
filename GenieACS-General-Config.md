@@ -86,3 +86,37 @@ These are the default values in this config file. See the table for a more detai
 
 Beside the aforementioned configuration parameters, the following are implemented as well:
 
+<table width="50%">
+    <tr>
+        <th>Parameter</td>
+        <th>Description</td>
+    </tr>
+    <tr>
+        <td>IGNORE_XML_NAMESPACES</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>CACHE_DURATION</td>
+        <td width="75%">in seconds</td>
+    </tr>
+    <tr>
+        <td>PRESETS_CACHE_DURATION</td>
+        <td width="75%">in seconds</td>
+    </tr>
+    <tr>
+        <td>PRESETS_TIME_PADDING</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>WORKER_RESPAWN_TIME</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>DEVICE_ONLINE_THRESHOLD</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>RETRY_DELAY</td>
+        <td width="75%"></td>
+    </tr>
+</table>
