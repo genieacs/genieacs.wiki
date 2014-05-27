@@ -19,6 +19,8 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
 }
 </pre>
 
+These are the default values in this config file. See the table for a more detailled description:
+
 <table width="50%">
     <tr>
         <th>Parameter</td>
@@ -81,3 +83,6 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
         <td width="75%">Activates a protocol dump for a specified cpe. Dumps can be found in the <i>debug</i> folder</td>
     </tr>
 </table>
+
+Beside the aforementioned configuration parameters, the following are implemented as well:
+
