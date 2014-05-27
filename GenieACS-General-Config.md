@@ -18,3 +18,10 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
   "DEBUG_DEVICES" : {}
 }
 </pre>
+
+<table>
+    <tr>
+        <td>Foo</td>
+    </tr>
+</table>
+DATABASE_NAME
