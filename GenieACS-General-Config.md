@@ -30,8 +30,55 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
         <td width="75%">Defines the name under which all data is stored in MongoDB</td>
     </tr>
     <tr>
-        <td></td>
+        <td>MONGODB_SOCKET</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>REDIS_SOCKET</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>ACS_INTERFACE</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>ACS_PORT</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>ACS_HTTPS_INTERFACE</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>ACS_HTTPS_PORT</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>API_INTERFACE</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>API_PORT</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>FILES_INTERFACE</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>FILES_PORT</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>FILES_IP</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>LOG_INFORMS</td>
+        <td width="75%"></td>
+    </tr>
+    <tr>
+        <td>DEBUG_DEVICES</td>
         <td width="75%"></td>
     </tr>
 </table>
-DATABASE_NAME
