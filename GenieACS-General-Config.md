@@ -27,7 +27,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>Parameter</td>
-        <td width="60%">Description</td>
+        <td width="75%">Description</td>
     </tr>
 </table>
 DATABASE_NAME
