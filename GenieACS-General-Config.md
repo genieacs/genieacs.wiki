@@ -93,7 +93,7 @@ Beside the aforementioned configuration parameters, the following are implemente
     </tr>
     <tr>
         <td>IGNORE_XML_NAMESPACES</td>
-        <td width="75%"></td>
+        <td width="75%">If set to <i>true</i>, it allows XML traversal using element local names only. This might be needed, when the genieacs-cwmp worker dies on communication from cpe to acs</td>
     </tr>
     <tr>
         <td>CACHE_DURATION</td>
@@ -117,6 +117,6 @@ Beside the aforementioned configuration parameters, the following are implemente
     </tr>
     <tr>
         <td>RETRY_DELAY</td>
-        <td width="75%"></td>
+        <td width="75%">Defines retry time delay between a non-succesfull operation (task) and the following try, default is 300 seconds</td>
     </tr>
 </table>
