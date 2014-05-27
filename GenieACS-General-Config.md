@@ -63,7 +63,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
     </tr>
     <tr>
         <td>FILES_INTERFACE</td>
-        <td width="75%">Binds <i>genieacs-fs<(i> to specified interface. If <i>0.0.0.0</i> is chosen, it listens to all available interfaces</td>
+        <td width="75%">Binds <i>genieacs-fs<i> to specified interface. If <i>0.0.0.0</i> is chosen, it listens to all available interfaces</td>
     </tr>
     <tr>
         <td>FILES_PORT</td>
