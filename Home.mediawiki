@@ -9,8 +9,11 @@ Welcome to the GenieACS wiki!
 '''GenieACS - Configuration'''
 <br/>
 <br/>
-'''GenieACS-GUI:'''<br/>
+[[GenieACS General Config| config.json - general]]<br/>
+[[GenieACS Auth Config| auth.js - authentication]]<br/>
 <br/>
+'''GenieACS-GUI:'''<br/>
+
 General Overview:<br/>
 <br/>
 [[GenieACS-GUI Home|Tab - Home]]<br/>
