@@ -1,5 +1,6 @@
 _config.json_ acts as the main configuration file and is stored in _/pathtogenieacs/config/_. In this path there's also a backup file of the main config (_config-sample.json_).
 
+<pre>
 {
   "DATABASE_NAME" : "genieacs",
   "MONGODB_SOCKET" : "/tmp/mongodb-27017.sock",
@@ -16,3 +17,4 @@ _config.json_ acts as the main configuration file and is stored in _/pathtogenie
   "LOG_INFORMS" : true,
   "DEBUG_DEVICES" : {}
 }
+</pre>
