@@ -2,7 +2,7 @@ _auth.js_ acts as the authentication configuration file and is stored in _/path_
 
 Authentication can be achieved on both directions, from CPE to ACS and, vice versa, from ACS to CPE. Within the <i>InternetGatewayDevice.ManagementServer.</i> Object, there are 2 pairs of authentication parameters defined.
 
-<u>CPE to ACS:</u>
+<u>CPE to ACS:</u><br>
 <i>
 InternetGatewayDevice.ManagementServer.Username
 InternetGatewayDevice.ManagementServer.Password
