@@ -1,11 +1,7 @@
 Welcome to the GenieACS wiki!
 <br/>
 <br/>
-[[Install GenieACS|Installation]]<br>
-[[Configure GenieACS]]<br>
+[[Install GenieACS|GenieACS installation]]<br>
+[[Configure GenieACS|GenieACS configuration]]<br><br>
 [[GenieACSGUI|GenieACS GUI]]<br>
 [[Troubleshooting GenieACS|Troubleshooting]]
-'''Troubleshooting'''
-
-[[Troubleshooting GenieACS|Troubleshooting GenieACS]]<br/>
-[[Troubleshooting MongoDB|Troubleshooting MongoDB]]<br/>
