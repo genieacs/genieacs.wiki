@@ -1,0 +1,6 @@
+'''GenieACS - Configuration'''
+<br/>
+<br/>
+[[GenieACS General Config| config.json - general]]<br/>
+[[GenieACS Auth Config| auth.js - authentication]]<br/>
+<br/>
