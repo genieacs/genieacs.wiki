@@ -1,6 +1,5 @@
 Welcome to the GenieACS wiki!
 <br/>
-<br/>
 [[Install GenieACS|GenieACS installation]]<br>
 [[Configure GenieACS|GenieACS configuration]]<br><br>
 [[GenieACSGUI|GenieACS GUI]]<br>
