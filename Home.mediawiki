@@ -1,17 +1,15 @@
 Welcome to the GenieACS wiki!
 <br/>
 <br/>
-'''Installation'''
-
-[https://github.com/zaidka/genieacs#getting-started Installation]<br/>
-[[Installation Ubuntu|Installation guide Ubuntu 14.04]]<br/>
-<br/>
+[[Install GenieACS|Installation]]
+[[Configure GenieACS]]
 '''GenieACS - Configuration'''
 <br/>
 <br/>
 [[GenieACS General Config| config.json - general]]<br/>
 [[GenieACS Auth Config| auth.js - authentication]]<br/>
 <br/>
+[[GenieACSGUI|GenieACS GUI]]
 '''GenieACS-GUI:'''<br/>
 
 General Overview:<br/>
@@ -24,7 +22,7 @@ General Overview:<br/>
 <br/>
 Configuration:<br/>
 <br/>
-
+[[Troubleshooting GenieACS|Troubleshooting]]
 '''Troubleshooting'''
 
 [[Troubleshooting GenieACS|Troubleshooting GenieACS]]<br/>
