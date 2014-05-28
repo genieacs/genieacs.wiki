@@ -11,7 +11,7 @@ InternetGatewayDevice.ManagementServer.Password
 <i>
 InternetGatewayDevice.ManagementServer.ConnectionRequestUsername
 InternetGatewayDevice.ManagementServer.ConnectionRequestPassword
-</i>
+</i><br><br>
 Currently authentication from ACS side (to CPE) is not implemented, yet. GenieACS will accept any incomming connection via HTTP/HTTPS and respond to it. This is a feature which will be implemented in the (near) future though.
 
 The configuration file <i>auth.js</i> is used for ACS to CPE, connection request, authentication. While in default state, no username/password is stated.
