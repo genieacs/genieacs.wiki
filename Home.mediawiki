@@ -1,14 +1,8 @@
 Welcome to the GenieACS wiki!
 <br/>
 <br/>
-[[Install GenieACS|Installation]]
-[[Configure GenieACS]]
-'''GenieACS - Configuration'''
-<br/>
-<br/>
-[[GenieACS General Config| config.json - general]]<br/>
-[[GenieACS Auth Config| auth.js - authentication]]<br/>
-<br/>
+[[Install GenieACS|Installation]]<br>
+[[Configure GenieACS]]<br>
 [[GenieACSGUI|GenieACS GUI]]
 '''GenieACS-GUI:'''<br/>
 
