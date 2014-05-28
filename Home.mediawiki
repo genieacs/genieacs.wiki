@@ -1,4 +1,4 @@
-Welcome to the GenieACS wiki!
+Welcome to the GenieACS wiki! Here you can find all relevant information to the GenieACS suite. It is tried to keep the information as current as possible. Feel free to add/change/correct if you see something missing or wrong.
 <br><br>
 <b><u>GenieACS:</u></b><br><br>
 [[Install GenieACS|GenieACS Installation]]<br>
