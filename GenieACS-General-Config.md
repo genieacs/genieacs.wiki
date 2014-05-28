@@ -76,7 +76,7 @@ These are the default values in this config file. See the table for a more detai
     </tr>
     <tr>
         <td>LOG_INFORMS</td>
-        <td width="75%">Specifies if INFORMS are to be logged</td>
+        <td width="75%">Specifies if INFORM are to be logged</td>
     </tr>
     <tr>
         <td>DEBUG_DEVICES</td>
