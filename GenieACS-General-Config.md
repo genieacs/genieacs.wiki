@@ -82,18 +82,17 @@ These are the default values in this config file. See the table for a more detai
         <td>DEBUG_DEVICES</td>
         <td width="75%">Activates a protocol dump for a specified cpe. Resulting .dump files can be found in <i>debug</i> folder<br><br>To activate a dump for a certain device, you insert a string, consisting of OUI-ProductClass-Serial Number, within the curly brackets and set it either <i>true</i> or <i>false</i>. As an example<br><br> <i>"DEBUG_DEVICES" : {"00AA11-VDSLCPE-123456789" : true}</i><br><br>If multiple dump files (for different devices) are to be created, you have to insert a string for each device, for example <br><br> <i>"DEBUG_DEVICES" : {"00AA11-VDSLCPE-123456789" : true , "AABBCC-ADSLCPE-987654321" : true}</i> </td>
     </tr>
+    <tr>
+        <td>IGNORE_XML_NAMESPACES</td>
+        <td width="75%">If set to <i>true</i>, it allows XML traversal using element local names only. This might be needed, when the genieacs-cwmp worker dies on communication from cpe to acs</td>
+    </tr>
 </table>
 
-Beside the aforementioned configuration parameters, the following are implemented as well:
-
+Beside the aforementioned configuration parameters, the following are implemented as well. All of them are stored in <i>/pathtogenieacs/lib/config.coffee</i> and define default values if the config options are not available in config.json. Keep in mind that all those are for internal use and shouldn't be change or inserted into config.json!:
 <table width="50%">
     <tr>
         <th>Parameter</td>
         <th>Description</td>
-    </tr>
-    <tr>
-        <td>IGNORE_XML_NAMESPACES</td>
-        <td width="75%">If set to <i>true</i>, it allows XML traversal using element local names only. This might be needed, when the genieacs-cwmp worker dies on communication from cpe to acs</td>
     </tr>
     <tr>
         <td>CACHE_DURATION</td>
