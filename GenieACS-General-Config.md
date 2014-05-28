@@ -117,6 +117,6 @@ Beside the aforementioned configuration parameters, the following are implemente
     </tr>
     <tr>
         <td>RETRY_DELAY</td>
-        <td width="75%">Defines retry time delay between a non-succesfull operation (task) and the following try, default is 300 seconds</td>
+        <td width="75%">Defines retry time delay between a non-successful operation (task) and the following try, default is 300 seconds</td>
     </tr>
 </table>
