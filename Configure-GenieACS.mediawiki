@@ -1,3 +1,5 @@
+This segment of the wiki contains all configuration-related information. All important configuration files of GenieACS suite are explained to configure properly.
+
 '''GenieACS - Configuration'''
 <br/>
 <br/>
