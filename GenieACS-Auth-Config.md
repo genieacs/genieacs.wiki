@@ -2,7 +2,7 @@ _auth.js_ acts as the authentication configuration file and is stored in _/path_
 
 Authentication can be achieved on both directions, from CPE to ACS and, vice versa, from ACS to CPE. Within the <i>InternetGatewayDevice.ManagementServer.</i> Object, there are 2 pairs of authentication parameters defined.
 
-CPE to ACS:
+<u>CPE to ACS:</u>
 <i>
 InternetGatewayDevice.ManagementServer.Username
 InternetGatewayDevice.ManagementServer.Password
@@ -14,7 +14,7 @@ InternetGatewayDevice.ManagementServer.ConnectionRequestPassword
 </i>
 Currently authentication from ACS side (to CPE) is not implemented, yet. GenieACS will accept any incomming connection via HTTP/HTTPS and respond to it. This is a feature which will be implemented in the (near) future though.
 
-But <i>auth.js</i>is the configuration file for ACS to CPE, a.k.a authentication on connection request, communication. While in default state, no username/password is stated
+The configuration file <i>auth.js</i> is used for ACS to CPE, connection request, authentication. While in default state, no username/password is stated.
 
 <pre>
 exports.connectionRequest = function(deviceId) {
@@ -22,3 +22,4 @@ exports.connectionRequest = function(deviceId) {
   return ["", ""];
 }
 </pre>
+
