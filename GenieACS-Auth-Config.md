@@ -23,3 +23,13 @@ exports.connectionRequest = function(deviceId) {
 }
 </pre>
 
+After defining a pair of credentials this file should look like:
+
+<pre>
+exports.connectionRequest = function(deviceId) {
+  // return username/password pair for a given device
+  return ["<b>Username</b>", "<b>Userpass</b>"];
+}
+</pre>
+
+The function takes the device ID (only) as its argument and returns the stated credentials. The device ID is currently a string, but it is planned to change that in the future to provide Manufacturer, Serial number, OUI separately as well. Today you can put just one pair of fixed credentials into it, but it's a javascript file and you're free to implement any logic you need to provide the passwords.
