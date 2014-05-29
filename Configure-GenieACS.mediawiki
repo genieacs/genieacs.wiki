@@ -5,6 +5,5 @@ This segment of the wiki contains all configuration-related information. All imp
 <br/>
 [[GenieACS General Config|Config File - config.json]]<br>
 [[GenieACS Auth Config|Config-File - auth.js]]<br>
-<br>
 [[GenieACS SSL|Tutorial - How to configure HTTPS/SSL]]
 <br/>
