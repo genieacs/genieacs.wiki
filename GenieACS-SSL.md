@@ -19,6 +19,7 @@ openssl req -new -x509 -key key.pem > cert.pem
 </pre>
 
 <b>Attention1:</b>Without "-days <value>" paramter the certificate is valid for one month. If you like to have a higher validity, you have to append <i>-days 3650</i>, e.g. 10 years, after <i>-x509</i>.
+<br>
 <br> 
 <b>Attention2:</b> When the second command is issued, there are multiple prompts to enter data for that certificate. The most important one is the CN (common name) field. Don't give a name here! If you do, you likely run into "domain mismatch" errors. Enter either the IP or the URL of the server, where GenieACS is hosted on.
 
