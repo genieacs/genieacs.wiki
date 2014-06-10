@@ -6,7 +6,7 @@ Guide was tested with **Ubuntu 14.04 Trusty Tahr**, but might work on other vers
 Download and execute the following shell script:
 https://gist.github.com/allanmc/9fae5b2f85c5b9785ae1
 
-**WARNING!** The script is  new apt repositories and installs the latest versions of MongoDB, Redis, Node.js, Ruby and several other dependencies - no questions asked! Should not be run on a system that has other essential services running, since it might break stuff.
+**WARNING!** The script adds new apt repositories and installs the latest stable versions of MongoDB, Redis, Node.js, Ruby and several other dependencies - _no questions asked_! Should not be run on a system that has other essential services running, since it might break stuff.
 
 This can be run using the following commands, in the home dir of the user you want to install GenieACS in:
 ```
