@@ -8,7 +8,7 @@ https://gist.github.com/allanmc/9fae5b2f85c5b9785ae1
 
 **WARNING!** The script adds new apt repositories and installs the latest stable versions of MongoDB, Redis, Node.js, Ruby and several other dependencies - _no questions asked_! Should not be run on a system that has other essential services running, since it might break stuff.
 
-This can be run using the following commands, in the home dir of the user you want to install GenieACS in:
+The script can be run using the following commands, in the homedir of the user you want to install GenieACS in:
 ```
 wget http://gist.githubusercontent.com/allanmc/9fae5b2f85c5b9785ae1/raw/genieacs-install.sh
 chmod +x genieacs-install.sh
