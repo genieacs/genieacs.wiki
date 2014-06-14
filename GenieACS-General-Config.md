@@ -86,6 +86,10 @@ These are the default values in this config file. See the table for a more detai
         <td>IGNORE_XML_NAMESPACES</td>
         <td width="75%">If set to <i>true</i>, it allows XML traversal using element local names only. This might be needed, when the genieacs-cwmp worker dies on communication from cpe to acs</td>
     </tr>
+    <tr>
+        <td>LIBXMLJS_OPTIONS</td>
+        <td width="75%">If set to <i>true</i> ("LIBXMLJS_OPTIONS" : {"recover" : true}), it allows parsing XML even when the charset isn't UTF8 and values contain characters like <b>�a^X*V�^R�^]�</b>. This might be needed, when the genieacs-cwmp worker shows an error like this <i>Error: PCDATA invalid Char value 29</i></td>
+    </tr>
 </table>
 
 Beside the aforementioned configuration parameters, the following are implemented as well. All of them are stored in <i>/pathtogenieacs/lib/config.coffee</i> and define default values if the config options are not available in config.json. Keep in mind that all those are for internal use and shouldn't be change or inserted into config.json!:
