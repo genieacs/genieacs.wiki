@@ -1,4 +1,4 @@
-_config.json_ acts as the main configuration file and is stored in _/path_to_genieacs/config/_. In this folder there's also a backup file of the main(/default) config (_config-sample.json_).
+_config.json_ acts as the main configuration file and is stored in _/path_to_genieacs/config/_. In this folder there's also a backup file of the main(/default) config (_config-sample.json_). The following example shows some added options.
 
 <pre>
 {
