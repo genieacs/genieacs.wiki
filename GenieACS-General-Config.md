@@ -15,11 +15,13 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
   "FILES_PORT" : 7567,
   "FILES_IP" : "192.168.0.1",
   "LOG_INFORMS" : true,
-  "DEBUG_DEVICES" : {}
+  "IGNORE_XML_NAMESPACES" : true,
+  "LIBXMLJS_OPTIONS" : {"recover" : true},
+  "DEBUG_DEVICES" : {"00AABB-PRODUCT_CLASS-123456789" : true}
 }
 </pre>
 
-These are the default values in this config file. See the table for a more detailled description:
+See the table for a more detailled description:
 
 <table width="50%">
     <tr>
@@ -88,7 +90,7 @@ These are the default values in this config file. See the table for a more detai
     </tr>
     <tr>
         <td>LIBXMLJS_OPTIONS</td>
-        <td width="75%">If set to <i>true</i> ("LIBXMLJS_OPTIONS" : {"recover" : true}), it allows parsing XML even when the charset isn't UTF8 and values contain characters like <b>�a^X*V�^R�^]�</b>. This might be needed, when the genieacs-cwmp worker shows an error like this <i>Error: PCDATA invalid Char value 29</i></td>
+        <td width="75%">If set to <i>true</i>, it allows parsing XML even when the charset isn't UTF8 and values contain characters like <b>�a^X*V�^R�^]�</b>. This might be needed, when the genieacs-cwmp worker shows an error like this <i>Error: PCDATA invalid Char value 29</i></td>
     </tr>
 </table>
 
