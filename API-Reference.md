@@ -1,0 +1,116 @@
+GenieACS expoeses a rich API through its NBI component. The API is HTTP based and uses JSON as the data format. This document servers as a reference for the available APIs.
+
+For reference on search query format, refer to MongoDB queries.
+
+The examples below are done using curl for simplicity and ease of testing. Query parameters are URL-encoded, but non encoded params are included as a comment for reference. The examples assume genieacs-nbi is running locally and listening to the default NBI port (7557).
+
+
+# Functions
+
+## GET /\<collection\>/?query=\<query\>
+
+Search for items in database (e.g. devices, tasks, presets). Returns a JSON representation of all items in the given collection that match the search criteria.
+
+*Collection*: The data collection to search. Could be one of: tasks, devices, presets, objects.
+
+*Query*: Search query. Refer to MongoDB queries for reference.
+
+### Examples
+
+* Find device by its ID:
+
+        curl -i 'http://localhost:7557/devices/?query=%7B%22_id%22%3A%22202BC1-BM632w-0000000%22%7D' #query={"_id":"202BC1-BM632w-0000000"}
+
+* Find a device by its MAC address:
+
+        curl -i 'http://localhost:7557/devices/?query=%7B%22InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.MACAddress%22%3A%2220:2B:C1:E0:06:65%22%7D' #query={"InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.MACAddress":"20:2B:C1:E0:06:65"}
+
+* Show pending tasks for a given device:
+
+        curl -i 'http://localhost:7557/tasks/?query=%7B%22device%22%3A%22202BC1-BM632w-0000000%22%7D' #query={"device":"202BC1-BM632w-0000000"}
+
+
+## POST /devices/\<device_id>\>/tasks?[connection_request]
+
+Append a task to queue for a given device. Refer to below for reference about tasks format. Returns status code 200 if tasks have been successfully executed, and 202 if the tasks have been queued to be executed at the next inform.
+
+*device_id*: The ID of the device
+
+*connection_request*: Indicates that connection request will be triggered to execute the tasks immediatly. Otherwise, tasks will be queued and be handled at the next inform.
+
+### Examples
+
+* Refresh all device parameters now:
+
+        curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tasks?connection_request' -X POST --data '{"name":"refreshObject", "objectName":""}'
+
+
+## POST /tasks/\<task_id\>/retry
+
+Retry a faulty task at the next inform.
+
+*task_id*: The ID of the task as returned by 'GET /tasks' request.
+
+### Example
+
+    curl -i 'http://localhost:7557/tasks/5403908ef28ea3a25c138adc/retry' -X POST
+
+
+## DELETE /tasks/\<task_id\>
+
+Delete the given task.
+
+*task_id*: The ID of the task as returned by 'GET /tasks' request.
+
+### Example
+
+    curl -i 'http://localhost:7557/tasks/5403908ef28ea3a25c138adc' -X DELETE
+
+
+## POST /devices/\<device_id\>/\<tag\>
+
+Assign a tag to a device. Has no effect if such tag already exists.
+
+*device_id*: The ID of the device.
+
+*tag*: The tag to be assigned.
+
+### Example
+
+Assign the tag "testing" to a device:
+
+    curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tags/testing' -X POST
+
+## DELETE /devices/\<device_id\>/\<tag\>
+
+Remove a tag from a device.
+
+*device_id*: The ID of the device.
+
+*tag*: The tag to be assigned.
+
+### Example
+
+Remove the tag "testing" from a device:
+
+    curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tags/testing' -X DELETE
+
+
+# Tasks
+
+## getParameterValues
+
+## refreshObject
+
+## setParameterValues
+
+## reboot
+
+## download
+
+
+# Presets
+
+## Precondition
+
+## Configuration
