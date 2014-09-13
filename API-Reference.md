@@ -30,7 +30,7 @@ Search for items in database (e.g. devices, tasks, presets). Returns a JSON repr
         curl -i 'http://localhost:7557/tasks/?query=%7B%22device%22%3A%22202BC1-BM632w-0000000%22%7D' #query={"device":"202BC1-BM632w-0000000"}
 
 
-## POST /devices/\<device_id>\>/tasks?[connection_request]
+## POST /devices/\<device_id\>/tasks?[connection_request]
 
 Append a task to queue for a given device. Refer to below for reference about tasks format. Returns status code 200 if tasks have been successfully executed, and 202 if the tasks have been queued to be executed at the next inform.
 
@@ -43,6 +43,10 @@ Append a task to queue for a given device. Refer to below for reference about ta
 * Refresh all device parameters now:
 
         curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tasks?connection_request' -X POST --data '{"name":"refreshObject", "objectName":""}'
+
+* Change WiFi SSID and password:
+
+        curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tasks?connection_request' -X POST --data '{"name":"setParameterValues", "parameterValues":[["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID", "GenieACS", "xsd:string"],["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.PreSharedKey", "hello world", "xsd:string"]]}'
 
 
 ## POST /tasks/\<task_id\>/retry
