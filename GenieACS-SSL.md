@@ -46,6 +46,8 @@ After generating both files (key.pem/cert.pem) you should rename them to httpsce
 
 The next step is to include this self-signed certificate onto the CPE. There is no general tutorial for that, because it depends on the provided options of the CPE. In this tutorial case it was possible to upload a certificate via CPE's web interface.
 
+Next, set the CWMP_SSL value to true in the config/config.json file, and restart GenieACS.
+
 After that, change the ManagementURL of the CPE to a "HTTPS URL" and start GenieACS. When the TR-069 client of the CPE tries to connect, it should do it via an encrypted connection.
 
 <pre>
