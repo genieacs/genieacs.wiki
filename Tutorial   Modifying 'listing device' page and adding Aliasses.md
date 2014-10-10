@@ -50,7 +50,7 @@ PPPoE: summary.username
 </pre>
 
 Again, save changes. You will require to run <i>npm run compile</i> in the genieacs folder.
-Start GenieACS and you should see the extra column now.
+Start GenieACS and you should see the extra column "PPPoE" now.
 
 ![Result](http://myhighspeed.ca/support/upd/genieAcsimg0001.png)
 
