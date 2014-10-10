@@ -42,13 +42,13 @@ Email Address []:help@toacs.com
 User@Host:~$ 
 </pre>
 
-After generating both files (key.pem/cert.pem) you should rename them to httpscert.crt (cert.pem) and httpscert.key (key.pem) and copy both into the <i>config/</i> folder. If you don't rename them, you have to adjust <i>/pathtogenieacs/lib/cwmp.js</i> accordingly, but it is recommended to keep the existing structure and simply rename both files.
+After generating both files (key.pem/cert.pem) copy both into the <i>config/</i> folder as key.key (key.pem) and cert.crt (cert.pem). For each GenieACS service you wish to run in secure mode, you will need to set the corresponding config entry _SSL entry to true, and copy/link the key.key and cert.crt to servicename.key/crt. For example, if you want to run the CWMP in SSL mode, set the CWMP_SSL entry to true in config/config.json, and copy/link cert.crt to cwmp.crt and key.key to cwmp.key.
 
 The next step is to include this self-signed certificate onto the CPE. There is no general tutorial for that, because it depends on the provided options of the CPE. In this tutorial case it was possible to upload a certificate via CPE's web interface.
 
-Next, set the CWMP_SSL value to true in the config/config.json file, and restart GenieACS.
-
 After that, change the ManagementURL of the CPE to a "HTTPS URL" and start GenieACS. When the TR-069 client of the CPE tries to connect, it should do it via an encrypted connection.
+
+After GenieACS is configured correctly, the certificate is loaded into the CPE, and the ManagementURL is updated, you will need to restart GenieACS.
 
 <pre>
 tr69c:243.822:verify_callback:202:error_num = 0, err_msg = ok, depth = 0,
