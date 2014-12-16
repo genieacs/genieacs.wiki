@@ -1,4 +1,4 @@
-GenieACS expoeses a rich API through its NBI component. The API is HTTP based and uses JSON as the data format. This document servers as a reference for the available APIs.
+GenieACS expoeses a rich API through its NBI component. The API is HTTP based and uses JSON as the data format. This document serves as a reference for the available APIs.
 
 For reference on search query format, refer to MongoDB queries.
 
@@ -99,6 +99,21 @@ Remove the tag "testing" from a device:
 
     curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tags/testing' -X DELETE
 
+## PUT /presets/\<preset_name\>
+
+Create or update a preset. Returns status code 200 if the preset has been added/updated successfully. The body of the request is a JSON representation of the preset. Refer to below for reference on presets format.
+
+*preset_name*: The name of the device.
+
+### Example
+
+Create a preset to set 5 minutes inform interval for all devices tagged with "test":
+
+    curl -i 'http://localhost:7557/presets/inform' -X PUT --data '{ weight: 0, precondition: "{\"_tags\":\"test\"}", configurations: [ { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" }, { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformInterval", value: "300" } ] }'
+
+## DELETE /presets/\<preset_name\>
+
+	curl -i 'http://localhost:7557/presets/inform' -X DELETE
 
 # Tasks
 
