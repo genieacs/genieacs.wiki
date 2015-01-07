@@ -9,7 +9,7 @@ The examples below are done using curl for simplicity and ease of testing. Query
 
 ## GET /\<collection\>/?query=\<query\>
 
-Search for items in database (e.g. devices, tasks, presets). Returns a JSON representation of all items in the given collection that match the search criteria.
+Search for items in database (e.g. devices, tasks, presets, files). Returns a JSON representation of all items in the given collection that match the search criteria.
 
 *Collection*: The data collection to search. Could be one of: tasks, devices, presets, objects.
 
@@ -114,6 +114,31 @@ Create a preset to set 5 minutes inform interval for all devices tagged with "te
 ## DELETE /presets/\<preset_name\>
 
 	curl -i 'http://localhost:7557/presets/inform' -X DELETE
+
+## PUT /files/\<file_name\>
+
+Upload a new file or overwrite an existing one. Returns status code 200 if the file has been added/updated successfully. The file content should be sent as the request body.
+
+*file_name*: The name of the device.
+
+The meta info of the file are sent in the request headers. There are four meta info:
+
+- *fileType*: For firmware images it should be "1 Firmware Upgrade Image". Other common types are "2 Web Content" and "3 Vendor Configuration File".
+- *oui*: The OUI of the device model that this file belogs to.
+- *productClass*: The product class of the device.
+- *version*: In the case of firmware images, this refer to the firmware version.
+
+### Example
+
+Upload a firmware image file:
+
+    curl -i 'http://localhost:7557/files/new_firmware_v1.0.bin' -X PUT --data-binary @"./new_firmware_v1.0.bin" --header "fileType: 1 Firmware Upgrade Image" --header "oui: 123456" --header "productClass: ABC" --header "version: 1.0"
+
+## DELETE /files/\<file_name\>
+
+Delete a previously uploaded file:
+
+	curl -i 'http://localhost:7557/files/new_firmware_v1.0.bin' -X DELETE
 
 # Tasks
 
