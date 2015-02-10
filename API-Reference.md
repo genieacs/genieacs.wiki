@@ -155,10 +155,12 @@ If you get a 200 status code, you can then query GenieACS for the CPE and extrac
 
 
 ## refreshObject
+        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' -X POST --data '{ "name": "refreshObject", "objectName": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice" }'
 
 ## setParameterValues
 
 ## reboot
+        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' -X POST --data '{ "name": "reboot" }'
 
 ## download
 
