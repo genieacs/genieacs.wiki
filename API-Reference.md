@@ -141,15 +141,14 @@ Delete a previously uploaded file:
 	curl -i 'http://localhost:7557/files/new_firmware_v1.0.bin' -X DELETE
 
 # Tasks
+The &connection_request in the URL tells GenieACS to initiate a connection to the CPE. If the response from GenieACS is a 202 status code, that means the CPE didn't respond to the command before the timeout. The CPE could still be processing the request (or returning the response). If the response from GenieACS is 200, then the CPE responded before the timeout and any actions have been applied by the CPE (setParameterValues, reboot, refreshObject, etc).
 
 ## getParameterValues
         curl -i 'http://localhost:7557/devices/00236a-96318REF-SR360NA0A4%252D0003196/tasks?timeout=3000&connection_request' -X POST --data '{ "name": "getParameterValues", "parameterNames": ["InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnectionNumberOfEntries", "InternetGatewayDevice.Time.NTPServer1", "InternetGatewayDevice.Time.Status"] }'
 
 You can request one item, or multiple items.
 
-The &connection_request in the URL tells GenieACS to try and talk to the CPE. If you get back a 202 status code, that means the CPE didn't respond in a timely fashion.
-
-If you get a 200 status code, you can then query GenieACS for the CPE and extract out the value you want from the JSON.
+Once the CPE has returned the result to GenieACS, you can then query GenieACS for the CPE and extract out the value you want from the JSON.
 
         curl -i 'http://localhost:7557/devices/?query=%7B%22_id%22%3A%2200236a-96318REF-SR360NA0A4%252D0003196%22%7D' #query={"_id":"00236a-96318REF-SR360NA0A4%2D0003196"}
 
