@@ -19,15 +19,24 @@ Search for items in database (e.g. devices, tasks, presets, files). Returns a JS
 
 * Find device by its ID:
 
-        curl -i 'http://localhost:7557/devices/?query=%7B%22_id%22%3A%22202BC1-BM632w-0000000%22%7D' #query={"_id":"202BC1-BM632w-0000000"}
+        # query={"_id":"202BC1-BM632w-0000000"}
+        
+        curl -i 'http://localhost:7557/devices/?query=%7B%22_id%22%3A%22202BC1-BM632w-0000000%22%7D'
 
 * Find a device by its MAC address:
 
-        curl -i 'http://localhost:7557/devices/?query=%7B%22InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.MACAddress%22%3A%2220:2B:C1:E0:06:65%22%7D' #query={"InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.MACAddress":"20:2B:C1:E0:06:65"}
+        # query={
+        #    "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.MACAddress" :
+        #       "20:2B:C1:E0:06:65"
+        # }
+        
+        curl -i 'http://localhost:7557/devices/?query=%7B%22InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.MACAddress%22%3A%2220:2B:C1:E0:06:65%22%7D'
 
 * Show pending tasks for a given device:
 
-        curl -i 'http://localhost:7557/tasks/?query=%7B%22device%22%3A%22202BC1-BM632w-0000000%22%7D' #query={"device":"202BC1-BM632w-0000000"}
+        # query={"device":"202BC1-BM632w-0000000"}
+        
+        curl -i 'http://localhost:7557/tasks/?query=%7B%22device%22%3A%22202BC1-BM632w-0000000%22%7D'
 
 
 ## POST /devices/\<device_id\>/tasks?[connection_request]
@@ -42,11 +51,24 @@ Append a task to queue for a given device. Refer to below for reference about ta
 
 * Refresh all device parameters now:
 
-        curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tasks?connection_request' -X POST --data '{"name":"refreshObject", "objectName":""}'
+        curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tasks?connection_request' \
+        -X POST \
+        --data '{"name":"refreshObject", "objectName":""}'
 
 * Change WiFi SSID and password:
 
-        curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tasks?connection_request' -X POST --data '{"name":"setParameterValues", "parameterValues":[["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID", "GenieACS", "xsd:string"],["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.PreSharedKey", "hello world", "xsd:string"]]}'
+        # query={
+        #   "name":"setParameterValues",
+        #   "parameterValues":
+        #      [
+        #         ["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID", "GenieACS", "xsd:string"],
+        #         ["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.PreSharedKey", "hello world", "xsd:string"]
+        #      ]
+        # }
+        
+        curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tasks?connection_request' \
+        -X POST \
+        --data '{"name":"setParameterValues", "parameterValues":[["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID", "GenieACS", "xsd:string"],["InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.PreSharedKey", "hello world", "xsd:string"]]}'
 
 
 ## POST /tasks/\<task_id\>/retry
@@ -109,7 +131,21 @@ Create or update a preset. Returns status code 200 if the preset has been added/
 
 Create a preset to set 5 minutes inform interval for all devices tagged with "test":
 
-    curl -i 'http://localhost:7557/presets/inform' -X PUT --data '{ weight: 0, precondition: "{\"_tags\":\"test\"}", configurations: [ { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" }, { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformInterval", value: "300" } ] }'
+    # query={
+    #    weight: 0,
+    #    precondition: "{\"_tags\":\"test\"}"
+    #    configurations:
+    #       [
+    #           { type: "value",
+    #             name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" },
+    #           { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformInterval",
+    #              value: "300" }
+    #       ]
+    # }
+    
+    curl -i 'http://localhost:7557/presets/inform' \
+    -X PUT \
+    --data '{ weight: 0, precondition: "{\"_tags\":\"test\"}", configurations: [ { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" }, { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformInterval", value: "300" } ] }'
 
 ## DELETE /presets/\<preset_name\>
 
@@ -132,7 +168,13 @@ The meta info of the file are sent in the request headers. There are four meta i
 
 Upload a firmware image file:
 
-    curl -i 'http://localhost:7557/files/new_firmware_v1.0.bin' -X PUT --data-binary @"./new_firmware_v1.0.bin" --header "fileType: 1 Firmware Upgrade Image" --header "oui: 123456" --header "productClass: ABC" --header "version: 1.0"
+    curl -i 'http://localhost:7557/files/new_firmware_v1.0.bin' \
+    -X PUT \
+    --data-binary @"./new_firmware_v1.0.bin" \
+    --header "fileType: 1 Firmware Upgrade Image" \
+    --header "oui: 123456" \
+    --header "productClass: ABC" \
+    --header "version: 1.0"
 
 ## DELETE /files/\<file_name\>
 
@@ -141,30 +183,64 @@ Delete a previously uploaded file:
 	curl -i 'http://localhost:7557/files/new_firmware_v1.0.bin' -X DELETE
 
 # Tasks
-The &connection_request in the URL tells GenieACS to initiate a connection to the CPE. If the response from GenieACS is a 202 status code, that means the CPE didn't respond to the command before the timeout. The CPE could still be processing the request (or returning the response). If the response from GenieACS is 200, then the CPE responded before the timeout and any actions have been applied by the CPE (setParameterValues, reboot, refreshObject, etc).
+The &connection_request in the URL tells GenieACS to initiate a connection to the CPE. If the response from GenieACS is a 202 status code, that means the CPE didn't respond to the command before the timeout. The CPE could still be processing the request (or returning the response). Task ID can be found in the JSON Response Content as "_id":
+
+    {
+        "_id": "54dcacde2acb0b10130750d9",
+        "device": "00236a-96318REF-SR360NA0A4%252D0003196",
+        "name": "addObject",
+        "objectName": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection",
+        "timestamp": "2015-02-12T13:38:38.256Z"
+    }
+
+If the response from GenieACS is 200, then the CPE responded before the timeout and any actions have been applied by the CPE (setParameterValues, reboot, refreshObject, etc).
 
 ## getParameterValues
-        curl -i 'http://localhost:7557/devices/00236a-96318REF-SR360NA0A4%252D0003196/tasks?timeout=3000&connection_request' -X POST --data '{ "name": "getParameterValues", "parameterNames": ["InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnectionNumberOfEntries", "InternetGatewayDevice.Time.NTPServer1", "InternetGatewayDevice.Time.Status"] }'
+        # query={
+        #    "name": "getParameterValues",
+        #    "parameterNames":
+        #       [
+        #          "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnectionNumberOfEntries",
+        #          "InternetGatewayDevice.Time.NTPServer1", "InternetGatewayDevice.Time.Status"
+        #       ]
+        # }
+        
+        curl -i 'http://localhost:7557/devices/00236a-96318REF-SR360NA0A4%252D0003196/tasks?timeout=3000&connection_request' \
+        -X POST \
+        --data '{ "name": "getParameterValues", "parameterNames": ["InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnectionNumberOfEntries", "InternetGatewayDevice.Time.NTPServer1", "InternetGatewayDevice.Time.Status"] }'
 
 You can request one item, or multiple items.
 
 Once the CPE has returned the result to GenieACS, you can then query GenieACS for the CPE and extract out the value you want from the JSON.
 
-        curl -i 'http://localhost:7557/devices/?query=%7B%22_id%22%3A%2200236a-96318REF-SR360NA0A4%252D0003196%22%7D' #query={"_id":"00236a-96318REF-SR360NA0A4%2D0003196"}
+        # query={"_id":"00236a-96318REF-SR360NA0A4%2D0003196"}
+        
+        curl -i 'http://localhost:7557/devices/?query=%7B%22_id%22%3A%2200236a-96318REF-SR360NA0A4%252D0003196%22%7D'
 
 
 ## refreshObject
-        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' -X POST --data '{ "name": "refreshObject", "objectName": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice" }'
+        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' \
+        -X POST \
+        --data '{ "name": "refreshObject", "objectName": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice" }'
 
 ## setParameterValues
-        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' -X POST --data '{ "name": "setParameterValues", "parameterValues": [["InternetGatewayDevice.ManagementServer.UpgradesManaged",false]] }'
+        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' \
+        -X POST \
+        --data '{ "name": "setParameterValues", "parameterValues": [["InternetGatewayDevice.ManagementServer.UpgradesManaged",false]] }'
 
 Multiple values can be set at one time, by adding multiple arrays to the parameterValues key. For example:
 
         "parameterValues": [["InternetGatewayDevice.ManagementServer.UpgradesManaged", false], ["InternetGatewayDevice.Time.Enable", true], ["InternetGatewayDevice.Time.NTPServer1", "pool.ntp.org"]]
 
+## addObject
+        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' \
+        -X POST \
+        --data '{"name":"addObject","objectName":"InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection"}'
+
 ## reboot
-        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' -X POST --data '{ "name": "reboot" }'
+        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' \
+        -X POST \
+        --data '{ "name": "reboot" }'
 
 ## download
 
