@@ -40,9 +40,9 @@ Search for items in database (e.g. devices, tasks, presets, files). Returns a JS
 
 * Return specific parameters for a given device:
 
-        # query={"device":"202BC1-BM632w-0000000"}
+        # query={"_id":"202BC1-BM632w-0000000"}
 
-        curl -i 'http://localhost:7557/devices?query=%7B%22device%22%3A%22202BC1-BM632w-0000000%22%7D&projection=InternetGatewayDevice.DeviceInfo.ModelName,InternetGatewayDevice.DeviceInfo.Manufacturer'
+        curl -i 'http://localhost:7557/devices?query=%7B%22_id%22%3A%22202BC1-BM632w-0000000%22%7D&projection=InternetGatewayDevice.DeviceInfo.ModelName,InternetGatewayDevice.DeviceInfo.Manufacturer'
 
   The projection is a comma separated list of the values you want.
 
