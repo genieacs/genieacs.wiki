@@ -38,6 +38,12 @@ Search for items in database (e.g. devices, tasks, presets, files). Returns a JS
         
         curl -i 'http://localhost:7557/tasks/?query=%7B%22device%22%3A%22202BC1-BM632w-0000000%22%7D'
 
+* Return specific parameters for a given device:
+        #query={"device":"202BC1-BM632w-0000000"}
+
+        curl -i 'http://localhost:7557/devices?query=%7B%22device%22%3A%22202BC1-BM632w-0000000%22%7D&projection=InternetGatewayDevice.DeviceInfo.ModelName,InternetGatewayDevice.DeviceInfo.Manufacturer
+
+  The projection is a comma separated list of the values you want.
 
 ## POST /devices/\<device_id\>/tasks?[connection_request]
 
