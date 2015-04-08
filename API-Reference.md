@@ -193,7 +193,7 @@ Delete a previously uploaded file:
 
 Gets all previously uploaded files
 
-## GET /files/?query{\"filename\"=\"\<filename\>\"}
+## GET /files/?query{"filename"="\<filename\>"}
 
 Gets the previously uploaded file with corresponding filename
 
