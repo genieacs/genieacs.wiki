@@ -260,7 +260,9 @@ The server should reply with a 200 OK or a 202 Accepted and the parameter values
         --data '{ "name": "reboot" }'
 
 ## download
-
+curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' \
+        -X POST \
+        --data '{ "name": "download", "file":"5523d8b85108fbd05b735163","filename":"file.txt"}'
 
 # Presets
 
