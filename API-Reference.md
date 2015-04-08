@@ -189,6 +189,14 @@ Delete a previously uploaded file:
 
 	curl -i 'http://localhost:7557/files/new_firmware_v1.0.bin' -X DELETE
 
+## GET /files/
+
+Gets all previously uploaded files
+
+## GET /files/?query{\"filename\"=\"\<filename\>\"}
+
+Gets the previously uploaded file with corresponding filename
+
 # Tasks
 The &connection_request in the URL tells GenieACS to initiate a connection to the CPE. If the response from GenieACS is a 202 status code, that means the CPE didn't respond to the command before the timeout. The CPE could still be processing the request (or returning the response). Task ID can be found in the JSON Response Content as "_id":
 
