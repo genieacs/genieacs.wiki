@@ -5,12 +5,12 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
   "DATABASE_NAME" : "genieacs",
   "MONGODB_SOCKET" : "/tmp/mongodb-27017.sock",
   "REDIS_SOCKET" : "6379",
-  "ACS_INTERFACE" : "0.0.0.0",
-  "ACS_PORT" : 7547,
-  "ACS_HTTPS_INTERFACE" : "0.0.0.0",
-  "ACS_HTTPS_PORT" : 7548,
-  "API_INTERFACE" : "0.0.0.0",
-  "API_PORT" : 7557,
+  "CWMP_INTERFACE" : "0.0.0.0",
+  "CWMP_PORT" : 7547,
+  "CWMP_HTTPS_INTERFACE" : "0.0.0.0",
+  "CWMP_HTTPS_PORT" : 7548,
+  "NBI_INTERFACE" : "0.0.0.0",
+  "NBI_PORT" : 7557,
   "FS_INTERFACE" : "0.0.0.0",
   "FS_PORT" : 7567,
   "FS_IP" : "192.168.0.1",
@@ -41,39 +41,39 @@ See the table for a more detailled description:
         <td width="75%">Accept connections on the specified socket, default is 6379</td>
     </tr>
     <tr>
-        <td>ACS_INTERFACE</td>
+        <td>CWMP_INTERFACE</td>
         <td width="75%">Binds <i>genieacs-cwmp</i> to specified interface. If <i>0.0.0.0</i> is chosen, it listens to all available interfaces</td>
     </tr>
     <tr>
-        <td>ACS_PORT</td>
+        <td>CWMP_PORT</td>
         <td width="75%">HTTP connections to ACS are accepted on the specified socket, default is 7547</td>
     </tr>
     <tr>
-        <td>ACS_HTTPS_INTERFACE</td>
+        <td>CWMP_HTTPS_INTERFACE</td>
         <td width="75%">Binds genieacs-cwmp to specified interface for SSL/HTTPS. If 0.0.0.0 is chosen, it listens to all available interfaces</td>
     </tr>
     <tr>
-        <td>ACS_HTTPS_PORT</td>
+        <td>CWMP_HTTPS_PORT</td>
         <td width="75%">HTTPS connections to ACS are accepted on the specified socket, default is 7548. A valid certificate is mandatory, see tbd.</td>
     </tr>
     <tr>
-        <td>API_INTERFACE</td>
+        <td>NBI_INTERFACE</td>
         <td width="75%">Binds <i>genieacs-nbi</i> to specified interface. If <i>0.0.0.0</i> is chosen, it listens to all available interfaces</td>
     </tr>
     <tr>
-        <td>API_PORT</td>
+        <td>NBI_PORT</td>
         <td width="75%">API connections accepted on the specified socket, default is 7557</td>
     </tr>
     <tr>
-        <td>FILES_INTERFACE</td>
+        <td>FS_INTERFACE</td>
         <td width="75%">Binds <i>genieacs-fs<i> to specified interface. If <i>0.0.0.0</i> is chosen, it listens to all available interfaces</td>
     </tr>
     <tr>
-        <td>FILES_PORT</td>
+        <td>FS_PORT</td>
         <td width="75%">File transfer connections are accepted on the specified socket, default is 7567</td>
     </tr>
     <tr>
-        <td>FILES_IP</td>
+        <td>FS_IP</td>
         <td width="75%">Specifies the IP address of the file-server, is used when sending download requests to a device</td>
     </tr>
     <tr>
