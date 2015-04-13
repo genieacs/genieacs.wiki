@@ -7,8 +7,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
   "REDIS_SOCKET" : "6379",
   "CWMP_INTERFACE" : "0.0.0.0",
   "CWMP_PORT" : 7547,
-  "CWMP_HTTPS_INTERFACE" : "0.0.0.0",
-  "CWMP_HTTPS_PORT" : 7548,
+  "CWMP_SSL" : false,
   "NBI_INTERFACE" : "0.0.0.0",
   "NBI_PORT" : 7557,
   "FS_INTERFACE" : "0.0.0.0",
@@ -49,12 +48,8 @@ See the table for a more detailled description:
         <td width="75%">HTTP connections to ACS are accepted on the specified socket, default is 7547</td>
     </tr>
     <tr>
-        <td>CWMP_HTTPS_INTERFACE</td>
-        <td width="75%">Binds genieacs-cwmp to specified interface for SSL/HTTPS. If 0.0.0.0 is chosen, it listens to all available interfaces</td>
-    </tr>
-    <tr>
-        <td>CWMP_HTTPS_PORT</td>
-        <td width="75%">HTTPS connections to ACS are accepted on the specified socket, default is 7548. A valid certificate is mandatory, see tbd.</td>
+        <td>CWMP_SSL</td>
+        <td width="75%">If set to true, switches ACS to HTTPS mode. A valid certificate is mandatory.</td>
     </tr>
     <tr>
         <td>NBI_INTERFACE</td>
@@ -63,6 +58,10 @@ See the table for a more detailled description:
     <tr>
         <td>NBI_PORT</td>
         <td width="75%">API connections accepted on the specified socket, default is 7557</td>
+    </tr>
+    <tr>
+        <td>NBI_SSL</td>
+        <td width="75%">If set to true, switches the NBI to HTTPS mode. A valid certificate is mandatory.</td>
     </tr>
     <tr>
         <td>FS_INTERFACE</td>
