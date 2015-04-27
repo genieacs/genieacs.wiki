@@ -1,4 +1,6 @@
 '''Troubleshooting'''
 
-[[Troubleshooting GenieACS|Troubleshooting GenieACS]]<br/>
-[[Troubleshooting MongoDB|Troubleshooting MongoDB]]<br/>
+## I get a cookie error from the CPE ##
+Edit the config/config.json file and add the following parameter
+
+    "COOKIES_PATH" : "/"
