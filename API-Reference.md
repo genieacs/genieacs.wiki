@@ -130,9 +130,9 @@ Remove the tag "testing" from a device:
 
 ## PUT /presets/\<preset_name\>
 
-Create or update a preset. Returns status code 200 if the preset has been added/updated successfully. The body of the request is a JSON representation of the preset. Refer to below for reference on presets format.
+Create or update a preset. Returns status code 200 if the preset has been added/updated successfully. The body of the request is a JSON representation of the preset. Refer to below for reference on presets format. The preset name cannot contain ".".
 
-*preset_name*: The name of the device.
+*preset_name*: The name of the preset.
 
 ### Example
 
