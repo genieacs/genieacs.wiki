@@ -100,7 +100,7 @@ Delete the given task.
     curl -i 'http://localhost:7557/tasks/5403908ef28ea3a25c138adc' -X DELETE
 
 
-## POST /devices/\<device_id\>/\<tag\>
+## POST /devices/\<device_id\>/tags/\<tag\>
 
 Assign a tag to a device. Has no effect if such tag already exists.
 
@@ -114,7 +114,7 @@ Assign the tag "testing" to a device:
 
     curl -i 'http://localhost:7557/devices/202BC1-BM632w-0000000/tags/testing' -X POST
 
-## DELETE /devices/\<device_id\>/\<tag\>
+## DELETE /devices/\<device_id\>/tags/\<tag\>
 
 Remove a tag from a device.
 
