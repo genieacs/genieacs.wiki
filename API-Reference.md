@@ -193,7 +193,7 @@ Delete a previously uploaded file:
 
 Gets all previously uploaded files
 
-## GET /files/?query{"filename"="\<filename\>"}
+## GET /files/?query{"filename":"\<filename\>"}
 
 Gets the previously uploaded file with corresponding filename
 
@@ -259,6 +259,10 @@ The server should reply with a 200 OK or a 202 Accepted and the parameter values
         -X POST \
         --data '{ "name": "reboot" }'
 
+## Factory Reset
+        curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' \
+        -X POST \
+        --data '{ "name": "factoryReset" }'
 ## download
          curl -i 'http://localhost:7557/devices/00236a-SR552n-SR552NA084%252D0003269/tasks?timeout=3000&connection_request' \
         -X POST \
@@ -266,6 +270,18 @@ The server should reply with a 200 OK or a 202 Accepted and the parameter values
 
 # Presets
 
+Presets are like a configuration template. They have preconditions to which a device should match in order to get the configuration. A precondition could for example be the OUI == A1A1A1. Configuration could be that a parameter X should be set to Y.
+
 ## Precondition
+The precondition is a JSON hash of any preconditions to match. Examples are {"param":"value"} or {"param":"value","param2":{"$ne":"value2"}}. Other operators that can be used are $gt, $lt, $gte and $lte.
 
 ## Configuration
+The configuration is how to configure the device that matches a precondition. This is an array of hashes as shown below.
+#[
+#           { type: "value",
+#             name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" },
+#           { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformInterval",
+#              value: "300" },
+#           { type: "delete_object", name: "object_parent", object: "object_name"},
+#           { type: "add_object", name: "object_parent", object: "object_name"},
+#] 
