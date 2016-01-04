@@ -277,11 +277,11 @@ The precondition is a JSON hash of any preconditions to match. Examples are {"pa
 
 ## Configuration
 The configuration is how to configure the device that matches a precondition. This is an array of hashes as shown below.
-#[
-#           { type: "value",
-#             name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" },
-#           { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformInterval",
-#              value: "300" },
-#           { type: "delete_object", name: "object_parent", object: "object_name"},
-#           { type: "add_object", name: "object_parent", object: "object_name"},
-#] 
+    [
+           { type: "value",
+             name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" },
+           { type: "value", name: "InternetGatewayDevice.ManagementServer.PeriodicInformInterval",
+              value: "300" },
+           { type: "delete_object", name: "object_parent", object: "object_name"},
+           { type: "add_object", name: "object_parent", object: "object_name"},
+    ] 
