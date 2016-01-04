@@ -277,6 +277,7 @@ The precondition is a JSON hash of any preconditions to match. Examples are {"pa
 
 ## Configuration
 The configuration is how to configure the device that matches a precondition. This is an array of hashes as shown below.
+
     [
            { type: "value",
              name: "InternetGatewayDevice.ManagementServer.PeriodicInformEnable", value: "true" },
