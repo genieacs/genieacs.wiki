@@ -153,10 +153,11 @@ server {
 </pre>
 Create links for cert and key file:
 <pre>
-cd genieacs/config/
+cd genieacs-trunk/config/
 ln -s acs_key.pem fs.key
 ln -s acs_cert.pem fs.crt
 </pre>
+Create _/etc/nginx/ms-htpasswd_ with the format described [here](http://nginx.org/en/docs/http/ngx_http_auth_basic_module.html).
 <br><br>
 <u>ACS to CPE:</u>
 <br><br>
