@@ -151,6 +151,12 @@ server {
 	}
 }
 </pre>
+Create links for cert and key file:
+<pre>
+cd genieacs/config/
+ln -s acs_key.pem fs.key
+ln -s acs_cert.pem fs.crt
+</pre>
 <br><br>
 <u>ACS to CPE:</u>
 <br><br>
