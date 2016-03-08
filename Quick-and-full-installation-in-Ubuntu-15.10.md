@@ -56,7 +56,9 @@ As zaidka recommends [here](https://genieacs.com/docs/), but with some minor cha
     gem install sqlite3 -v '1.3.9'
     bundle
 
-To have it running in the background at boot up, put the following in the crontab: (crontab -e)
+### 6. Last scripts
+
+To have it running in the background at boot up, put the following in the Ubuntu crontab: (crontab -e)
 
 	@reboot sh /home/YOURUSER/startup.sh > /var/log/rails.log 2>&1 &
 	@reboot /home/bin/redis-server > /var/log/redis-server.log 2>&1 &
@@ -64,9 +66,9 @@ To have it running in the background at boot up, put the following in the cronta
 	@reboot /usr/local/bin/genieacs-nbi >> /var/log/genieacs-nbi.log 2>> /var/log/genieacs-nbi-err.log
 	@reboot /usr/local/bin/genieacs-fs >> /var/log/genieacs-fs.log 2>> /var/log/genieacs-fs-err.log
 
-And in /home/YOURUSER/startup.sh put the following:
+And in /home/YOURUSER/startup.sh put the following commands:
 	
 	cd /home/YOURUSER/genieacs-gui && /usr/local/bin/rails s
 
-Now, after a reboot, GenieACS should be ready!
+Now, after a reboot, GenieACS should be ready in the navigator at http://YOUR.MACHINE:3000
 
