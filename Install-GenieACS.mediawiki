@@ -4,5 +4,5 @@ This segment of the wiki contains all installation-related information. Tutorial
 
 [https://github.com/zaidka/genieacs#getting-started Installation]<br/>
 [[Installation Ubuntu|Installation guide Ubuntu 14.04]]<br/>
-[https://github.com/zaidka/genieacs/wiki/installation-in-Ubuntu-15.10-(Quick-&-Detailed) Detailed installation guide Ubuntu 15.10]<br/>
+[https://github.com/zaidka/genieacs/wiki/Installation-in-Ubuntu-15.10-(Quick-&-Detailed) Detailed installation guide Ubuntu 15.10]<br/>
 <br/>
