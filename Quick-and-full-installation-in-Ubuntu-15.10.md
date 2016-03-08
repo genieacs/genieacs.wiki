@@ -1,19 +1,19 @@
 This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 15.10 Server:
 
-1. Install Node.js
+### 1. Install Node.js
 
 As of [here](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ubuntu-14-04-server):
 
 	sudo apt-get update
 	sudo apt-get -y install nodejs-legacy npm build-essential
 	
-2. Install Redis
+### 2. Install Redis
 
 The best-working Redis server is the one that is in the Ubuntu repositories:
 
 	apt-get -y install redis-server
 
-3. Install MongoDB
+### 3. Install MongoDB
 
 As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/):
 
@@ -22,10 +22,10 @@ As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/
 	sudo apt-get update
 	sudo apt-get install -y mongodb
 
-4. Install GenieACS
+### 4. Install GenieACS
 
-	npm install -g genieacs
-	cp /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/Release/obj.target/xmljs.node /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/xmljs.node
+    npm install -g genieacs
+    cp /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/Release/obj.target/xmljs.node /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/xmljs.node
 
 
 or if you want you can do it by cloning the github repository:
@@ -37,22 +37,24 @@ or if you want you can do it by cloning the github repository:
 	npm run configure
 	npm run compile
 
-5. Install GenieACS GUI (as of [here](https://genieacs.com/docs/))
+### 5. Install GenieACS GUI 
 
-	git clone https://github.com/zaidka/genieacs-gui
-	cd genieacs-gui
+As zaidka recommends [here](https://genieacs.com/docs/), but with some minor changes
 
-	cp config/graphs-sample.json.erb config/graphs.json.erb
-	cp config/index_parameters-sample.yml config/index_parameters.yml
-	cp config/summary_parameters-sample.yml config/summary_parameters.yml
-	cp config/parameters_edit-sample.yml config/parameters_edit.yml
-	cp config/parameter_renderers-sample.yml config/parameter_renderers.yml
-	cp config/roles-sample.yml config/roles.yml
-	cp config/users-sample.yml config/users.yml
+    git clone https://github.com/zaidka/genieacs-gui
+    cd genieacs-gui
 
-	sudo apt-get -y install bundler libsqlite3-dev
-	gem install sqlite3 -v '1.3.9'
-	bundle
+    cp config/graphs-sample.json.erb config/graphs.json.erb
+    cp config/index_parameters-sample.yml config/index_parameters.yml
+    cp config/summary_parameters-sample.yml config/summary_parameters.yml
+    cp config/parameters_edit-sample.yml config/parameters_edit.yml
+    cp config/parameter_renderers-sample.yml config/parameter_renderers.yml
+    cp config/roles-sample.yml config/roles.yml
+    cp config/users-sample.yml config/users.yml
+
+    sudo apt-get -y install bundler libsqlite3-dev
+    gem install sqlite3 -v '1.3.9'
+    bundle
 
 To have it running in the background at boot up, put the following in the crontab: (crontab -e)
 
