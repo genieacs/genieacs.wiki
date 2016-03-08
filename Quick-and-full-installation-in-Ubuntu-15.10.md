@@ -1,0 +1,70 @@
+This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 15.10 Server:
+
+1. Install Node.js
+
+As of [here](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ubuntu-14-04-server):
+
+	sudo apt-get update
+	sudo apt-get -y install nodejs-legacy npm build-essential
+	
+2. Install Redis
+
+The best-working Redis server is the one that is in the Ubuntu repositories:
+
+	apt-get -y install redis-server
+
+3. Install MongoDB
+
+As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/):
+
+	sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
+	echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.2.list
+	sudo apt-get update
+	sudo apt-get install -y mongodb
+
+4. Install GenieACS
+
+	npm install -g genieacs
+	cp /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/Release/obj.target/xmljs.node /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/xmljs.node
+
+
+or if you want you can do it by cloning the github repository:
+
+	cd /opt
+	git clone https://github.com/zaidka/genieacs.git --branch master
+	cd genieacs
+	npm install
+	npm run configure
+	npm run compile
+
+5. Install GenieACS GUI (as of [here](https://genieacs.com/docs/))
+
+	git clone https://github.com/zaidka/genieacs-gui
+	cd genieacs-gui
+
+	cp config/graphs-sample.json.erb config/graphs.json.erb
+	cp config/index_parameters-sample.yml config/index_parameters.yml
+	cp config/summary_parameters-sample.yml config/summary_parameters.yml
+	cp config/parameters_edit-sample.yml config/parameters_edit.yml
+	cp config/parameter_renderers-sample.yml config/parameter_renderers.yml
+	cp config/roles-sample.yml config/roles.yml
+	cp config/users-sample.yml config/users.yml
+
+	sudo apt-get -y install bundler libsqlite3-dev
+	gem install sqlite3 -v '1.3.9'
+	bundle
+
+To have it running in the background at boot up, put the following in the crontab: (crontab -e)
+
+	@reboot sh /home/YOURUSER/startup.sh > /var/log/rails.log 2>&1 &
+	@reboot /home/bin/redis-server > /var/log/redis-server.log 2>&1 &
+	@reboot /usr/local/bin/genieacs-cwmp >> /var/log/genieacs-cwmp.log 2>> /var/log/genieacs-cwmp-err.log
+	@reboot /usr/local/bin/genieacs-nbi >> /var/log/genieacs-nbi.log 2>> /var/log/genieacs-nbi-err.log
+	@reboot /usr/local/bin/genieacs-fs >> /var/log/genieacs-fs.log 2>> /var/log/genieacs-fs-err.log
+
+And in /home/YOURUSER/startup.sh put the following:
+	
+	cd /home/YOURUSER/genieacs-gui && /usr/local/bin/rails s
+
+Now, after a reboot, GenieACS should be ready!
+
