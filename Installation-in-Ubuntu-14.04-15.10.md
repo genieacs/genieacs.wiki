@@ -1,4 +1,4 @@
-This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 15.10 Server:
+This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04/15.10 Server (tested):
 
 ### 1. Install Node.js
 
@@ -42,6 +42,7 @@ or if you want you can do it by cloning the github repository:
 As zaidka recommends [here](https://genieacs.com/docs/), but with some minor changes
 
     apt-get install -y git
+    cd /
     git clone https://github.com/zaidka/genieacs-gui
     cd genieacs-gui
 
@@ -59,17 +60,18 @@ As zaidka recommends [here](https://genieacs.com/docs/), but with some minor cha
 
 ### 6. Last scripts
 
-To have it running in the background at boot up, put the following in the Ubuntu crontab: (crontab -e)
+To have it running in the background at boot up, put the following in the Ubuntu crontab (crontab -e).
+If you can not find the redis-server binary in /usr/bin, it will be in /home/bin/, so change it if you need it:
 
-	@reboot sh /home/YOURUSER/startup.sh > /var/log/rails.log 2>&1 &
-	@reboot /home/bin/redis-server > /var/log/redis-server.log 2>&1 &
+	@reboot sh /startup.sh > /var/log/rails.log 2>&1 &
+	@reboot /usr/bin/redis-server > /var/log/redis-server.log 2>&1 &
 	@reboot /usr/local/bin/genieacs-cwmp >> /var/log/genieacs-cwmp.log 2>> /var/log/genieacs-cwmp-err.log
 	@reboot /usr/local/bin/genieacs-nbi >> /var/log/genieacs-nbi.log 2>> /var/log/genieacs-nbi-err.log
 	@reboot /usr/local/bin/genieacs-fs >> /var/log/genieacs-fs.log 2>> /var/log/genieacs-fs-err.log
 
-And in /home/YOURUSER/startup.sh put the following commands:
+And in /startup.sh put the following commands:
 	
-	cd /home/YOURUSER/genieacs-gui && /usr/local/bin/rails s
+	cd /genieacs-gui && /usr/local/bin/rails s
 
 Now, after a reboot, GenieACS should be ready in the navigator at http://YOUR.MACHINE:3000
 
