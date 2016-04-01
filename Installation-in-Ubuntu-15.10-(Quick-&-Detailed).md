@@ -41,6 +41,7 @@ or if you want you can do it by cloning the github repository:
 
 As zaidka recommends [here](https://genieacs.com/docs/), but with some minor changes
 
+    apt-get install -y git
     git clone https://github.com/zaidka/genieacs-gui
     cd genieacs-gui
 
