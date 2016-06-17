@@ -45,7 +45,7 @@ The only thing to take into account is that if you follow the last way to instal
 
 As zaidka recommends [here](https://genieacs.com/docs/), but with some minor changes
 
-    apt-get install -y git
+    apt-get install -y git bundler libsqlite3-dev
     cd /
     git clone https://github.com/zaidka/genieacs-gui
     cd genieacs-gui
@@ -58,11 +58,10 @@ As zaidka recommends [here](https://genieacs.com/docs/), but with some minor cha
     cp config/roles-sample.yml config/roles.yml
     cp config/users-sample.yml config/users.yml
 
-    sudo apt-get -y install bundler libsqlite3-dev
     gem install sqlite3 -v '1.3.9'
     bundle
 
-Sometimes, installing git provokes an error like "WARNING: The following packages cannot be authenticated! liberror-perl". This can be solved by `apt-get install git` and then hitting "Y" two times.
+Sometimes, installing via `apt-get install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated! liberror-perl". This can be solved by `apt-get install git` and then hitting "Y" two times.
 
 ### 6. Last scripts
 
