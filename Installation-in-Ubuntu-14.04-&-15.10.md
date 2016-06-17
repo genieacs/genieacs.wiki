@@ -61,7 +61,7 @@ As zaidka recommends [here](https://genieacs.com/docs/), but with some minor cha
     gem install sqlite3 -v '1.3.9'
     bundle
 
-Sometimes, installing via `apt-get install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated! liberror-perl". This can be solved by `apt-get install git` and then hitting "Y" two times.
+Sometimes, installing via `apt-get install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated! liberror-perl". This can be solved by `apt-get install ...` and then hitting "Y" two times.
 
 ### 6. Last scripts
 
