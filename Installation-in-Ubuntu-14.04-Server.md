@@ -62,7 +62,6 @@ Installation guide taken from [here](https://www.digitalocean.com/community/tuto
     gem install rails
     rbenv rehash
     gem install json -v '1.8.3'
-    #gem install sqlite3 -v '1.3.9'
 
 Currently ruby version "2.3.1" is the latest tested option.
 
@@ -86,6 +85,7 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
     cp config/roles-sample.yml config/roles.yml
     cp config/users-sample.yml config/users.yml
 
+    #bundle
     bundle update json
 
 ### 7. Last scripts
@@ -101,7 +101,7 @@ If you can not find the redis-server binary in /usr/bin, it will be in /home/bin
 
 And in /startup.sh put the following commands:
 	
-	cd /genieacs-gui && /usr/local/bin/rails s
+	cd /genieacs-gui && /genieacs-gui/bin/rails s
 
 Now, after a reboot, GenieACS should be ready in the navigator at http://YOUR.MACHINE:3000
 
