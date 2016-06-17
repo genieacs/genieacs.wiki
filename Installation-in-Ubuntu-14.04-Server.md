@@ -87,6 +87,7 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
 
     #bundle
     bundle update json
+    bundle exec rake db:migrate RAILS_ENV=development
 
 ### 7. Last scripts
 
@@ -99,9 +100,16 @@ If you can not find the redis-server binary in /usr/bin, it will be in /home/bin
 	@reboot /usr/local/bin/genieacs-nbi >> /var/log/genieacs-nbi.log 2>> /var/log/genieacs-nbi-err.log
 	@reboot /usr/local/bin/genieacs-fs >> /var/log/genieacs-fs.log 2>> /var/log/genieacs-fs-err.log
 
-And in /startup.sh put the following commands:
+In /startup.sh put the following commands:
 	
 	cd /genieacs-gui && /genieacs-gui/bin/rails s
 
-Now, after a reboot, GenieACS should be ready in the navigator at http://YOUR.MACHINE:3000
+And in /genieacs-gui/bin/rails change the first line. It then will seem equal as:
+
+    #!/root/.rbenv/versions/2.3.1/bin/ruby
+    APP_PATH = File.expand_path('../../config/application',  __FILE__)
+    require_relative '../config/boot'
+    require 'rails/commands'
+
+Now, after a reboot, GenieACS should be ready in the navigator at http://YourServerIP:3000
 
