@@ -1,4 +1,4 @@
-This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04/15.10 Server (tested):
+This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04 Server (tested):
 
 ### 1. Install Node.js
 
@@ -41,11 +41,39 @@ Or another way to install GenieACS is by cloning the GitHub repository:
 
 The only thing to take into account is that if you follow the last way to install GenieACS, it is not recommended for a production server.
 
-### 5. Install GenieACS GUI 
+### 5. Install Ruby, Bundler, Rails via rbenv to prepare for the GenieACS GUI install
 
-As zaidka recommends [here](https://genieacs.com/docs/), but with some minor changes
+We are going to use ruby, and the best way to manage ruby installations (for me) is via rbenv. So let's install it! 
+Installation guide taken from [here](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-14-04) 
 
-    apt-get install -y git bundler libsqlite3-dev
+    apt-get install -y git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev
+
+    cd
+    git clone git://github.com/sstephenson/rbenv.git .rbenv
+    echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
+    echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
+    git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+    echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bash_profile
+    source ~/.bash_profile
+
+    rbenv install -v 2.3.1
+    rbenv global 2.3.1
+    gem install bundler
+    gem install rails
+    rbenv rehash
+    gem install json -v '1.8.3'
+    #gem install sqlite3 -v '1.3.9'
+
+Currently ruby version "2.3.1" is the latest tested option.
+
+Sometimes, while doing `gem install rails` it gets stuck. Execute it again and it will be all OK.
+
+Sometimes, installing via `apt-get install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated!". This can be solved by `apt-get install ...` and then hitting "Y" two times.
+
+### 6. Install GenieACS GUI 
+
+As Zaid recommends [here](https://genieacs.com/docs/), but with some minor changes
+
     cd /
     git clone https://github.com/zaidka/genieacs-gui
     cd genieacs-gui
@@ -58,12 +86,9 @@ As zaidka recommends [here](https://genieacs.com/docs/), but with some minor cha
     cp config/roles-sample.yml config/roles.yml
     cp config/users-sample.yml config/users.yml
 
-    gem install sqlite3 -v '1.3.9'
-    bundle
+    bundle update json
 
-Sometimes, installing via `apt-get install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated! liberror-perl". This can be solved by `apt-get install ...` and then hitting "Y" two times.
-
-### 6. Last scripts
+### 7. Last scripts
 
 To have it running in the background at boot up, put the following in the Ubuntu crontab (crontab -e).
 If you can not find the redis-server binary in /usr/bin, it will be in /home/bin/, so change it if you need it:
