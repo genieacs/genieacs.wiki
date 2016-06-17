@@ -26,9 +26,11 @@ As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/
 
     npm install -g genieacs
     cp /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/Release/obj.target/xmljs.node /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/xmljs.node
+    ln -s /usr/local/lib/node_modules/genieacs/ /
 
+The last command is to make a soft link, in order to have genieacs directory in the root (/) directory.
 
-or if you want you can do it by cloning the github repository:
+Or another way to install GenieACS is by cloning the GitHub repository:
 
 	cd /opt
 	git clone https://github.com/zaidka/genieacs.git --branch master
@@ -36,6 +38,8 @@ or if you want you can do it by cloning the github repository:
 	npm install
 	npm run configure
 	npm run compile
+
+The only thing to take into account is that if you follow the last way to install GenieACS, it is not recommended for a production server.
 
 ### 5. Install GenieACS GUI 
 
