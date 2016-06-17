@@ -62,6 +62,8 @@ As zaidka recommends [here](https://genieacs.com/docs/), but with some minor cha
     gem install sqlite3 -v '1.3.9'
     bundle
 
+Sometimes, installing git provokes an error like "WARNING: The following packages cannot be authenticated! liberror-perl". This can be solved by `apt-get install git` and then hitting "Y" two times.
+
 ### 6. Last scripts
 
 To have it running in the background at boot up, put the following in the Ubuntu crontab (crontab -e).
