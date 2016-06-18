@@ -41,7 +41,7 @@ Or another way to install GenieACS is by cloning the GitHub repository:
 
 The only thing to take into account is that if you follow the last way to install GenieACS, it is not recommended for a production server.
 
-### 5. Install Ruby, Bundler, Rails via rbenv to prepare for the GenieACS GUI install
+### 5. Option A) Install Ruby, Bundler, Rails via rbenv to prepare for the GenieACS GUI install
 
 We are going to use ruby, and the best way to manage ruby installations (for me) is via rbenv. So let's install it! 
 Installation guide taken from [here](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-14-04) 
@@ -69,6 +69,12 @@ Sometimes, while doing `gem install rails` it gets stuck. Execute it again and i
 
 Sometimes, installing via `apt-get install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated!". This can be solved by `apt-get install ...` and then hitting "Y" two times.
 
+### 5. Option B) Install all the required ruby gems via package manager
+
+Easier option but not up-to-date
+
+
+
 ### 6. Install GenieACS GUI 
 
 As Zaid recommends [here](https://genieacs.com/docs/), but with some minor changes
@@ -85,7 +91,9 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
     cp config/roles-sample.yml config/roles.yml
     cp config/users-sample.yml config/users.yml
 
-    #bundle
+#### If you selected Option A:
+    bundle
+#### If you selected Option B:
     bundle update json
     bundle exec rake db:migrate RAILS_ENV=development
 
@@ -104,6 +112,7 @@ In /startup.sh put the following commands:
 	
 	cd /genieacs-gui && /genieacs-gui/bin/rails s
 
+#### Only if you selected Option A):
 And in /genieacs-gui/bin/rails change the first line. It then will seem equal as:
 
     #!/root/.rbenv/versions/2.3.1/bin/ruby
