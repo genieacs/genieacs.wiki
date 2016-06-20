@@ -91,11 +91,13 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
     cp config/roles-sample.yml config/roles.yml
     cp config/users-sample.yml config/users.yml
 
+
 #### If you selected Option A:
-    bundle
-#### If you selected Option B:
     bundle update json
     bundle exec rake db:migrate RAILS_ENV=development
+
+#### If you selected Option B:
+    bundle
 
 ### 7. Last scripts
 
