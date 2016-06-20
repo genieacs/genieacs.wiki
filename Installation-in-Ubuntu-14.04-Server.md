@@ -117,7 +117,7 @@ In /startup.sh put the following commands:
 	cd /genieacs-gui && /genieacs-gui/bin/rails s
 
 ### Only if you selected Option A):
-And in /genieacs-gui/bin/rails change the first line. It then will seem equal as:
+And in `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
 
     #!/root/.rbenv/versions/2.3.1/bin/ruby
     APP_PATH = File.expand_path('../../config/application',  __FILE__)
