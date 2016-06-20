@@ -1,17 +1,17 @@
-This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04 Server (tested):
+This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04 Server using a root account (tested):
 
 ### 1. Install Node.js
 
 As of [here](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ubuntu-14-04-server):
 
-	sudo apt-get update
-	sudo apt-get -y install nodejs-legacy npm build-essential
+	apt update
+	apt -y install nodejs-legacy npm build-essential
 	
 ### 2. Install Redis
 
 The best-working Redis server is the one that is in the Ubuntu repositories:
 
-	apt-get -y install redis-server
+	apt -y install redis-server
 
 ### 3. Install MongoDB
 
@@ -19,8 +19,8 @@ As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/
 
 	sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
 	echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.2.list
-	sudo apt-get update
-	sudo apt-get install -y mongodb-org
+	sudo apt update
+	sudo apt install -y mongodb-org
 
 ### 4. Install GenieACS
 
@@ -46,7 +46,7 @@ The only thing to take into account is that if you follow the last way to instal
 We are going to use ruby, and the best way to manage ruby installations (for me) is via rbenv. So let's install it! 
 Installation guide taken from [here](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-14-04) 
 
-    apt-get install -y git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev
+    apt install -y git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev
 
     cd
     git clone git://github.com/sstephenson/rbenv.git .rbenv
@@ -67,13 +67,13 @@ Currently ruby version "2.3.1" is the latest tested option.
 
 Sometimes, while doing `gem install rails` it gets stuck. Execute it again and it will be all OK.
 
-Sometimes, installing via `apt-get install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated!". This can be solved by `apt-get install ...` and then hitting "Y" two times.
+Sometimes, installing via `apt install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated!". This can be solved by `apt-get install ...` and then hitting "Y" two times.
 
 ### 5. Option B) Install all the required ruby gems via package manager
 
 Easier option but not up-to-date
 
-
+    apt install -y bundler libsqlite3-dev git
 
 ### 6. Install GenieACS GUI 
 
