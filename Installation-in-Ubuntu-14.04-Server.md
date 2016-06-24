@@ -137,4 +137,4 @@ We will have to change the default user/password of the GUI, that can be found i
 
 Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/genieacs-gui/app/assets/`. Tinker with them.
 
-You can also install [log.io](http://logio.org/) to watch the logs in an easy way. [Here](https://n3rve.com/?p=456) we can find a guide to install it. We can omit the first two steps, and just install it via `npm`.
+You can also install [log.io](http://logio.org/) to watch the logs in an easy way. [Here](https://n3rve.com/?p=456) we can find a guide to install it. We can omit the first two steps, and just install it via `npm install –g log.io –user “root”`.
