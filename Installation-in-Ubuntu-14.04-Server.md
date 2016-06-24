@@ -131,4 +131,6 @@ Now, after a reboot, GenieACS should be ready in the navigator at http://YourSer
 In order to remote updates to work, we must change the `FS_IP` in the file `/genieacs/config/config.json`.
 If the server have a public IP assigned, then put that public IP. Otherwise, if it's inside a private network, put the private IP of the server.
 
-In this same file, under 
+In this same file, under `DEBUG`, we can set it to `true`, and the logs from the CPEs will be written to files under the directory `/genieacs/debug/`.
+
+We will have to change the default user/password of the GUI, that can be found in `/genieacs-gui/config/users.yml`. At the moment, we only have two roles, `admin` and `user`.
