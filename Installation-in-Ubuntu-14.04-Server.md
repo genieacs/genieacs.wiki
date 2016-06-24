@@ -112,7 +112,7 @@ If you can not find the redis-server binary in /usr/bin, it will be in /home/bin
 	@reboot /usr/local/bin/genieacs-nbi >> /var/log/genieacs-nbi.log 2>> /var/log/genieacs-nbi-err.log
 	@reboot /usr/local/bin/genieacs-fs >> /var/log/genieacs-fs.log 2>> /var/log/genieacs-fs-err.log
 
-In /startup.sh put the following commands:
+In `/startup.sh` put the following commands:
 	
 	cd /genieacs-gui && /genieacs-gui/bin/rails s
 
