@@ -134,3 +134,7 @@ If the server have a public IP assigned, then put that public IP. Otherwise, if 
 In this same file, under `DEBUG`, we can set it to `true`, and the logs from the CPEs will be written to files under the directory `/genieacs/debug/`.
 
 We will have to change the default user/password of the GUI, that can be found in `/genieacs-gui/config/users.yml`. At the moment, we only have two roles, `admin` and `user`.
+
+Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/genieacs-gui/app/assets/`. Tinker with them.
+
+You can also install [log.io](http://logio.org/) to watch the logs in an easy way.
