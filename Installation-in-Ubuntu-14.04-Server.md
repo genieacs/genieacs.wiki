@@ -141,8 +141,8 @@ If the server have a public IP assigned, then put that public IP. Otherwise, if 
 
 We can put the services in crontab, like the following.
 
-     @reboot /usr/local/bin/log.io-server > /var/log/logio-server.log
-     @reboot /usr/local/bin/log.io-harvester > /var/log/logio-harvester.log
+    @reboot /usr/local/bin/log.io-server > /var/log/logio-server.log
+    @reboot /usr/local/bin/log.io-harvester > /var/log/logio-harvester.log
 
 So that after reboot, they are ready. In order to see the logs in the page http://YourServerIP:28778 you will have to configure the file found at `~/.log.io/harvester.conf`. An example of the contents to see some stats would be:
 
