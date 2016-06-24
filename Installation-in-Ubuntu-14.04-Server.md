@@ -67,7 +67,7 @@ Installation guide taken from [here](https://www.digitalocean.com/community/tuto
 
 Currently ruby version "2.3.1" is the latest tested option.
 
-Sometimes, while doing `gem install rails` it gets stuck. Execute it again and it will be all OK.
+Sometimes, while doing `gem install rails` it takes too much time. Patiently wait.
 
 Sometimes, installing via `apt install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated!". This can be solved by `apt-get install ...` and then hitting "Y" two times.
 
@@ -103,7 +103,7 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
 
 ## 7. Last scripts
 
-To have it running in the background at boot up, put the following in the Ubuntu crontab (crontab -e).
+To have it running in the background at boot up, put the following in the Ubuntu `crontab` (Access to it via `crontab -e`).
 If you can not find the redis-server binary in /usr/bin, it will be in /home/bin/, so change it if you need it:
 
 	@reboot sh /startup.sh > /var/log/rails.log 2>&1 &
@@ -126,3 +126,9 @@ And in `/genieacs-gui/bin/rails` change the first line. It then will seem equal 
 
 Now, after a reboot, GenieACS should be ready in the navigator at http://YourServerIP:3000
 
+## 8. Configuration
+
+In order to remote updates to work, we must change the `FS_IP` in the file `/genieacs/config/config.json`.
+If the server have a public IP assigned, then put that public IP. Otherwise, if it's inside a private network, put the private IP of the server.
+
+In this same file, under 
