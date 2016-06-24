@@ -1,7 +1,5 @@
 This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04 Server using a root account (tested).
 
-It is advisable to install some security software like Fail2ban in order to secure your server.
-
 ## 1. Install Node.js
 
 As of [here](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ubuntu-14-04-server):
@@ -126,23 +124,26 @@ And in `/genieacs-gui/bin/rails` change the first line. It then will seem equal 
 
 Now, after a reboot, GenieACS should be ready in the navigator at http://YourServerIP:3000
 
-## 8. Configuration
+## 8. Optional Configuration
 
-In order to remote updates to work, we must change the `FS_IP` in the file `/genieacs/config/config.json`.
+* In order to remote updates to work, we must change the `FS_IP` in the file `/genieacs/config/config.json`.
 If the server have a public IP assigned, then put that public IP. Otherwise, if it's inside a private network, put the private IP of the server.
 
-In this same file, under `DEBUG`, we can set it to `true`, and the logs from the CPEs will be written to files under the directory `/genieacs/debug/`.
+* In this same file, under `DEBUG`, we can set it to `true`, and the logs from the CPEs will be written to files under the directory `/genieacs/debug/`.
 
-We will have to change the default user/password of the GUI, that can be found in `/genieacs-gui/config/users.yml`. At the moment, we only have two roles, `admin` and `user`.
+* We will have to change the default user/password of the GUI, that can be found in `/genieacs-gui/config/users.yml`. At the moment, we only have two roles, `admin` and `user`.
 
-Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/genieacs-gui/app/assets/`. Tinker with them.
+* Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/genieacs-gui/app/assets/`. Tinker with them.
 
-It is recommended to install [Fail2Ban](http://www.fail2ban.org/wiki/index.php/Main_Page) in your server. Simply an `apt install fail2ban` will do. If you want to tinker, configuration files can be found under `/etc/fail2ban/`. The best option is to create a new file called `jail.local` with the features you need.
+* It is recommended to install [Fail2Ban](http://www.fail2ban.org/wiki/index.php/Main_Page) in your server. Simply an `apt install fail2ban` will do. If you want to tinker, configuration files can be found under `/etc/fail2ban/`. The best option is to create a new file called `jail.local` with the features you need.
 
-You can also install [log.io](http://logio.org/) to watch the logs in an easy way. We can just install it via `npm install –g log.io –user “root”`. We can put the services in crontab:
+* You can also install [log.io](http://logio.org/) to watch the logs in an easy way. We can just install it via `npm install –g log.io –user “root”`. We can put the services in crontab:
+
     @reboot /usr/local/bin/log.io-server > /var/log/logio-server.log
     @reboot /usr/local/bin/log.io-harvester > /var/log/logio-harvester.log
+
 So that after reboot, they are ready. In order to see the logs in the page http://YOUR.IP:28778 you will have to configure the file found at `~/.log.io/harvester.conf`. An example of the contents to see some stats would be:
+
     exports.config = {
       nodeName: "GenieACS_Server",
       logStreams: {
