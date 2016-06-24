@@ -135,9 +135,6 @@ If the server have a public IP assigned, then put that public IP. Otherwise, if 
 
 * Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/genieacs-gui/app/assets/`. Tinker with them.
 
-s 
-It iadvisable to install some security software like Fail2ban in order to secure your server.
-
 * It is recommended to install [Fail2Ban](http://www.fail2ban.org/wiki/index.php/Main_Page) in your server. Simply an `apt install fail2ban` will do. If you want to tinker, configuration files can be found under `/etc/fail2ban/`. The best option is to create a new file called `jail.local` with the features you need.
 
 * You can also install [log.io](http://logio.org/) to watch the logs in an easy way. We can just install it via `npm install –g log.io –user “root”`. 
