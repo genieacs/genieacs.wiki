@@ -140,11 +140,10 @@ It iadvisable to install some security software like Fail2ban in order to secure
 
 * It is recommended to install [Fail2Ban](http://www.fail2ban.org/wiki/index.php/Main_Page) in your server. Simply an `apt install fail2ban` will do. If you want to tinker, configuration files can be found under `/etc/fail2ban/`. The best option is to create a new file called `jail.local` with the features you need.
 
-* You can also install [log.io](http://logio.org/) to watch the logs in an easy way. We can just install it via `npm install –g log.io –user “root”`. We can put the services in crontab:
+* You can also install [log.io](http://logio.org/) to watch the logs in an easy way. We can just install it via `npm install –g log.io –user “root”`. We can put the services in crontab, like the following.
 
-
-    @reboot /usr/local/bin/log.io-server > /var/log/logio-server.log
-    @reboot /usr/local/bin/log.io-harvester > /var/log/logio-harvester.log
+     @reboot /usr/local/bin/log.io-server > /var/log/logio-server.log
+     @reboot /usr/local/bin/log.io-harvester > /var/log/logio-harvester.log
 
 So that after reboot, they are ready. In order to see the logs in the page http://YOUR.IP:28778 you will have to configure the file found at `~/.log.io/harvester.conf`. An example of the contents to see some stats would be:
 
