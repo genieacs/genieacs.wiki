@@ -41,9 +41,11 @@ Or another way to install GenieACS is by cloning the GitHub repository:
 
 The only thing to take into account is that if you follow the last way to install GenieACS, it is not recommended for a production server.
 
-## 5. Option A) Install Ruby, Bundler, Rails via rbenv to prepare for the GenieACS GUI install
+## 5. Install Ruby, Bundler, Rails for the GenieACS GUI install
 
-We are going to use ruby, and the best way to manage ruby installations (for me) is via rbenv. So let's install it! 
+### Option A) Via rbenv
+
+We are going to use ruby, and the best way to manage ruby installations (for me) is via rbenv (Even if you're not going to develop anything in GenieACS). So let's install it! 
 Installation guide taken from [here](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-14-04) 
 
     apt install -y git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev
