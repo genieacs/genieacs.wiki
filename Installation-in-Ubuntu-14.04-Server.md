@@ -137,4 +137,37 @@ We will have to change the default user/password of the GUI, that can be found i
 
 Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/genieacs-gui/app/assets/`. Tinker with them.
 
-You can also install [log.io](http://logio.org/) to watch the logs in an easy way. [Here](https://n3rve.com/?p=456) we can find a guide to install it. We can omit the first two steps, and just install it via `npm install –g log.io –user “root”`.
+It is recommended to install [Fail2Ban](http://www.fail2ban.org/wiki/index.php/Main_Page) in your server. Simply an `apt install fail2ban` will do. If you want to tinker, configuration files can be found under `/etc/fail2ban/`. The best option is to create a new file called `jail.local` with the features you need.
+
+You can also install [log.io](http://logio.org/) to watch the logs in an easy way. We can just install it via `npm install –g log.io –user “root”`. We can put the services in crontab:
+    @reboot /usr/local/bin/log.io-server > /var/log/logio-server.log
+    @reboot /usr/local/bin/log.io-harvester > /var/log/logio-harvester.log
+So that after reboot, they are ready. In order to see the logs in the page http://YOUR.IP:28778 you will have to configure the file found at `~/.log.io/harvester.conf`. An example of the contents to see some stats would be:
+    exports.config = {
+      nodeName: "GenieACS_Server",
+      logStreams: {
+        GenieACS: [
+          "/var/log/genieacs-cwmp.log",
+          "/var/log/genieacs-fs.log",
+          "/var/log/genieacs-nbi.log" 
+        ],
+        GenieACSerr: [ 
+          "/var/log/genieacs-cwmp-err.log",
+          "/var/log/genieacs-fs-err.log",
+          "/var/log/genieacs-nbi-err.log"
+        ],
+        SSH: [
+          "/var/log/auth.log"
+        ],
+        Fail2Ban: [
+          "/var/log/fail2ban.log"
+        ],
+        syslog: [
+          "/var/log/syslog"
+        ]
+      },
+      server: {
+        host: '0.0.0.0',
+        port: 28777
+      }
+    }
