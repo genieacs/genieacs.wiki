@@ -71,7 +71,7 @@ Sometimes, while doing `gem install rails` it takes too much time. Patiently wai
 
 Sometimes, installing via `apt install -y ...` provokes an error like "WARNING: The following packages cannot be authenticated!". This can be solved by `apt-get install ...` and then hitting "Y" two times.
 
-### Option B) Install all the required ruby gems via package manager
+### Option B) Via package manager
 
 Easier option but not up-to-date
 
