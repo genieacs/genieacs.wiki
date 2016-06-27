@@ -1,4 +1,4 @@
-This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04 Server using a root account (tested).
+This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04 Server using a **root account** (tested).
 
 ## 1. Install Node.js
 
