@@ -121,12 +121,14 @@ In `/startup.sh` put the following commands:
 Now, after a reboot, GenieACS should be ready in the navigator at http://YourServerIP:3000
 
 ### Only if you selected Option A):
-And in `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
+In `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
 
     #!/root/.rbenv/versions/2.3.1/bin/ruby
     APP_PATH = File.expand_path('../../config/application',  __FILE__)
     require_relative '../config/boot'
     require 'rails/commands'
+
+If you don't change this line, rails app won't work
 
 ## 8. Optional Configuration
 
