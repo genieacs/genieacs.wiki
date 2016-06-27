@@ -118,6 +118,8 @@ In `/startup.sh` put the following commands:
 	
 	cd /genieacs-gui && /genieacs-gui/bin/rails s
 
+Now, after a reboot, GenieACS should be ready in the navigator at http://YourServerIP:3000
+
 ### Only if you selected Option A):
 And in `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
 
@@ -125,8 +127,6 @@ And in `/genieacs-gui/bin/rails` change the first line. It then will seem equal 
     APP_PATH = File.expand_path('../../config/application',  __FILE__)
     require_relative '../config/boot'
     require 'rails/commands'
-
-Now, after a reboot, GenieACS should be ready in the navigator at http://YourServerIP:3000
 
 ## 8. Optional Configuration
 
