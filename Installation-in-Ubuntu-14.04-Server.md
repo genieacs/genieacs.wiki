@@ -103,7 +103,11 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
 ### If you selected Option B:
     bundle
 
-## 7. Last scripts
+## 7. Installing Phusion Passenger
+
+Following the steps [here](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-passenger-and-apache-on-ubuntu-14-04), 
+
+## 8. Last scripts
 
 To have it running in the background at boot up, put the following in the Ubuntu `crontab` (Access to it via `crontab -e`).
 If you can not find the redis-server binary in /usr/bin, it will be in /home/bin/, so change it if you need it:
@@ -130,7 +134,7 @@ In `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
 
 If you don't change this line, rails app won't work
 
-## 8. Optional Configuration
+## 9. Optional Configuration
 
 * In order to remote updates to work, we must change the `FS_IP` in the file `/genieacs/config/config.json`.
 If the server have a public IP assigned, then put that public IP. Otherwise, if it's inside a private network, put the private IP of the server.
@@ -181,7 +185,7 @@ So that after reboot, they are ready. In order to see the logs in the page http:
       }
     }
 
-## 9. Common errors
+## 10. Common errors
 
 * If, after a reboot, the GUI doesn't work, open `/var/log/rails.log` and see if the last line show as "Exiting". If this is happening, this means that the server is failing to start. To solve it, kill the proccess with the `pid` found in the file `/genieacs-gui/tmp/pids/server.pid`. Then reboot.
 
