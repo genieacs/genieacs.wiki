@@ -93,7 +93,7 @@ See the table for a more detailled description:
     </tr>
     <tr>
         <td>GET_PARAMETER_NAMES_DEPTH_THRESHOLD</td>
-        <td>This will make the ACS fetch parameter parameter names in multiple requests which would make the CPE respond sooner for each request. Set this value to 2 if you have timeout issues with the CPE.</td>
+        <td>This will make the ACS fetch parameters in multiple requests which would make the CPE respond sooner for each request. Set this value to 2 if you have timeout issues with the CPE.</td>
     </tr>
     <tr>
         <td>SESSION_TIMEOUT</td>
