@@ -190,6 +190,8 @@ So that after reboot, they are ready. In order to see the logs in the page http:
       }
     }
 
+* If your CPEs admit SSL, GenieACS can handle SSL sessions. Follow [this guide](https://github.com/zaidka/genieacs/wiki/GenieACS-SSL) to make it operative.
+
 ## 10. Common errors
 
 * If, after a reboot, the GUI doesn't work, open `/var/log/rails.log` and see if the last line show as "Exiting". If this is happening, this means that the server is failing to start. To solve it, kill the proccess with the `pid` found in the file `/genieacs-gui/tmp/pids/server.pid`. Then reboot.
