@@ -120,10 +120,11 @@ If you can not find the redis-server binary in /usr/bin, it will be in /home/bin
 
 In `/startup.sh` put the following commands:
 	
-	cd /genieacs-gui && /genieacs-gui/bin/rails s
+	cd /genieacs-gui && /genieacs-gui/bin/rails s -b 0.0.0.0 -p 80
 
-Now, after a reboot, GenieACS should be ready in the navigator at http://YourServerIP:3000
+Which means, to open the webserver to any IP, listening on port 80
 
+Now, after a reboot, GenieACS should be ready in the navigator at http://Your.Server.IP
 ### Only if you selected Option A):
 In `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
 
