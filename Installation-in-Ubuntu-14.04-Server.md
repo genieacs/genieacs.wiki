@@ -136,7 +136,7 @@ In `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
     end
     APP_PATH = File.expand_path('../config/application', __dir__)
     require_relative '../config/boot'
-    require 'rails/commands
+    require 'rails/commands'
 
 If you don't change this line, rails app won't work
 
