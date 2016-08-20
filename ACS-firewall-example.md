@@ -68,3 +68,5 @@ domain (ip ip6) {
   }
 }
 ```
+
+Once you've set up your config in `/etc/ferm/ferm.conf` (on Ubuntu/Debian) you can just reload the config with `service ferm restart`, and validate that it applied correctly with `iptables -L` or `iptables -S`.
