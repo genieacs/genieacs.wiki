@@ -17,10 +17,10 @@ The best-working Redis server is the one that is in the Ubuntu repositories:
 
 As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/):
 
-	sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
-	echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.2.list
-	sudo apt update
-	sudo apt install -y mongodb-org
+	apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
+	echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.2 multiverse" | tee /etc/apt/sources.list.d/mongodb-org-3.2.list
+	apt update
+	apt install -y mongodb-org
 
 ## 4. Install GenieACS
 
