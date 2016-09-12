@@ -193,7 +193,7 @@ So that after reboot, they are ready. In order to see the logs in the page http:
 
 * If your CPEs admit SSL, GenieACS can handle SSL sessions. Follow [this guide](https://github.com/zaidka/genieacs/wiki/GenieACS-SSL) to make it operative.
 
-* To protect the redis server from attacks, you should enable the firewall, because in most instances the port 6379 is unprotected. Please follow the guide here to enable ufw: https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-14-04
+* To protect the redis server from attacks, you should enable the firewall, because in most instances the port 6379 is unprotected. Please follow [this guide here to enable ufw](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-14-04).
 
 ## 10. Common errors
 
