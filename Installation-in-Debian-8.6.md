@@ -1,10 +1,10 @@
 # For Stable Version
 
-1. Get package dependencies. I like to use joe as editor for later file edition.
+1- Get package dependencies. I like to use joe as editor for later file edition.
 
 > aptitude install checkinstall build-essential zlib1g-dev libssl-dev libreadline6-dev libyaml-dev sudo unzip redis-server mongodb libsqlite3-dev curl joe tmux
 
-2. Get, Compile and Install Ruby 2.3.1
+2- Get, Compile and Install Ruby 2.3.1
 
 >cd /opt
 
@@ -24,7 +24,7 @@
 
 >gem install bundle --pre
 
-3. Get, Compile and Install Node 0.12.17
+3- Get, Compile and Install Node 0.12.17
 
 > cd /opt
 
@@ -40,7 +40,7 @@
 
 > make install
 
-4. Get GenieACS stable 1.0.7
+4- Get GenieACS stable 1.0.7
 
 > cd /opt
 
@@ -56,7 +56,7 @@
 
 > npm run configure
 
-5. Get GenieACS GUI stable v1.0
+5- Get GenieACS GUI stable v1.0
 
 > cd /opt
 
