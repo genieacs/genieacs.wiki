@@ -86,6 +86,58 @@
 
 From this point you can follow other guides like startup/stop scripts and such.
 
-# For Alpha Version
+# For Alpha (1.1) Version
 
-Still doing some tests. Soon to come.
+1- Get package dependencies. I like to use joe as editor for later file edition.
+
+> aptitude install checkinstall build-essential zlib1g-dev libssl-dev libreadline6-dev libyaml-dev sudo unzip redis-server mongodb libsqlite3-dev curl joe tmux
+
+2- Get, Compile and Install Ruby 2.3.1
+
+>cd /opt
+
+>wget https://cache.ruby-lang.org/pub/ruby/2.3/ruby-2.3.1.tar.gz
+
+>tar -zxvf ruby-2.3.1.tar.gz
+
+>cd ruby-2.3.1
+
+>./configure
+
+>make
+
+>make install
+
+>gem install rails
+
+>gem install bundle --pre
+
+3- Get, Compile and Install Node 4.6.2
+
+> cd /opt
+
+> wget https://nodejs.org/download/release/v4.6.2/node-v4.6.2.tar.gz
+
+> tar -xzvf node-v4.6.2.tar.gz
+
+> cd node-v4.6.2
+
+> ./configure
+
+> make
+
+> make install
+
+4- Get GenieACS alpha 1.1.0
+
+> cd /opt
+
+> wget https://github.com/zaidka/genieacs/archive/master.zip
+
+> unzip master.zip
+
+> cd genieacs-master
+
+> npm install
+
+> npm run configure
