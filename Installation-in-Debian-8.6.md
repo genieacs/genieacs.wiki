@@ -174,6 +174,8 @@ From this point you can follow other guides like startup/stop scripts and such.
 
 > cp config/users-sample.yml config/users.yml
 
+> bin/rails db:migrate RAILS_ENV=development
+
 From this point you can follow other guides like startup/stop scripts and such.
 
 
