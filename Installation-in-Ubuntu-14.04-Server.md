@@ -84,7 +84,7 @@ Easier option but not up-to-date
 As Zaid recommends [here](https://genieacs.com/docs/), but with some minor changes
 
     cd /
-    git clone https://github.com/zaidka/genieacs-gui
+    git clone -b v1.0 https://github.com/zaidka/genieacs-gui
     cd genieacs-gui
 
     cp config/graphs-sample.json.erb config/graphs.json.erb
