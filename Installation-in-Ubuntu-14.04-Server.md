@@ -105,7 +105,7 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
 
 ## 7. Installing Phusion Passenger
 
-Following the steps [here](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-passenger-and-apache-on-ubuntu-14-04), 
+(Not finished, continue with next point)Following the steps [here](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-passenger-and-apache-on-ubuntu-14-04), 
 
 ## 8. Last scripts
 
