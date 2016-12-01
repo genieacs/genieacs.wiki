@@ -1,4 +1,4 @@
-Provisions are a new feature introduced in v1.1 to solve the problem of implementing a complex device provisioning work flow. A provision is a sandboxed Javascript code that is executed on per device basis. Apart from a few built-in functions, the code is standard ES6 code executed in strict mode.
+Provisions are a new feature introduced in v1.1 to solve the problem of implementing a complex device provisioning work flow. A provision is a sandboxed Javascript code that is executed on a per device basis. Apart from a few built-in functions, the code is standard ES6 code executed in strict mode.
 
 Provisions are mapped to devices using presets. Note that the added performance overhead when using provisions as opposed to simple preset configuration is relatively small. Anything that can be done through preset configuration can be done in a provision script. In fact, old configuration format is still supported mainly for backward compatibility and it is recommended to use provisions for all configuration.
 
