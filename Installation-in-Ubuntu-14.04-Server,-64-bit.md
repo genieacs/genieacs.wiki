@@ -195,8 +195,6 @@ So that after reboot, they are ready. In order to see the logs in the page http:
 
 * To protect the redis server from attacks, you should enable the firewall, because in most instances the port 6379 is unprotected. Please follow [this guide here to enable ufw](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-14-04).
 
-* If you have enabled SSL for the CWMP, then, you should follow [this guide](https://github.com/zaidka/genieacs/wiki/GenieACS-SSL)
-
 ## 10. Common errors
 
 * If, after a reboot, the GUI doesn't work, open `/var/log/rails.log` and see if the last line show as "Exiting". If this is happening, this means that the server is failing to start. To solve it, kill the proccess with the `pid` found in the file `/genieacs-gui/tmp/pids/server.pid`. Then reboot.
