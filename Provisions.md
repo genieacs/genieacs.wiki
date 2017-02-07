@@ -149,7 +149,7 @@ instances is satisfied given the alias filter.
 # Special GenieACS parameters
 
 In addition to the parameters exposed in the device's data model through TR-069,
-GenieACS has has its own set of special parameters:
+GenieACS has its own set of special parameters:
 
 ### DeviceID.
 
