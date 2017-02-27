@@ -7,7 +7,7 @@ provisions. See [provisions](https://github.com/zaidka/genieacs/wiki/Provisions)
 for more details and examples. The only differences between the scripts of
 provisions and virtual parameters are:
 
-- Virtual parameter scripts don't have the varialbe *args*.
+- Virtual parameter scripts don't have the variable *args*.
 - Virtual parameter scripts have the variables *timestamps* and *values*. These
 variables are objects where the key is the attribute name and the value is the
 declared threshold timestamp, or in the case of *values*, the value being set.
