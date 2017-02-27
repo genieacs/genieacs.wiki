@@ -14,7 +14,7 @@ all configuration.
 
 ### declare(path, timestamps, values)
 
-This funciton is for declaring parameter values to be set as well as constraints
+This function is for declaring parameter values to be set as well as constraints
 on how recent you'd like the parameter value (or other attributes) to have been
 refershed from the device. If the timestamp provided is lower than the timestamp
 of the last time the value was read from the device then this function will
