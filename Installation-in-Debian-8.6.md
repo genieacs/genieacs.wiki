@@ -116,11 +116,11 @@ From this point you can follow other guides like startup/stop scripts and such.
 
 > cd /opt
 
-> wget https://nodejs.org/download/release/v4.6.2/node-v4.6.2.tar.gz
+> wget https://nodejs.org/download/release/v6.9.2/node-v6.9.2.tar.gz
 
-> tar -xzvf node-v4.6.2.tar.gz
+> tar -xzvf node-v6.9.2.tar.gz
 
-> cd node-v4.6.2
+> cd node-v6.9.2
 
 > ./configure
 
