@@ -112,7 +112,7 @@ From this point you can follow other guides like startup/stop scripts and such.
 
 >gem install bundle --pre
 
-3- Get, Compile and Install Node 4.6.2
+3- Get, Compile and Install Node 6.9.2
 
 > cd /opt
 
