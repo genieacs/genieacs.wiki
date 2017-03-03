@@ -24,7 +24,7 @@ let igd = declare(
   "InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.MACAddress",
   {value: Date.now()});
 
-for (d.size) {
+if (d.size) {
   for (let p of d) {
     if (p.value[0]) {
       m = p.value[0];
