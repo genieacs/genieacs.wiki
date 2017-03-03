@@ -1,6 +1,6 @@
 Virtual parameters are user-defined parameters whose values are generated using
 custom Javascript code. Virtual parameters behave just like regular parameters
-and appear in the data model under "VirtualParameters." path.
+and appear in the data model under "VirtualParameters." path. Virtual parameter names cannot contain a period (.).
 
 The execution environment for virtual parameters is almost identical to that of
 provisions. See [provisions](https://github.com/zaidka/genieacs/wiki/Provisions)
@@ -56,3 +56,13 @@ else {
   return {writable: true, value: [v, "xsd:string"]};
 }
 ```
+
+Creating a Virtual Parameter does not automatically add the parameter to the parameter list for a device. To do this, a provisioning script will need to be created to refresh the values. Call this provisioning script "Refresh_VParams"
+
+```javascript
+declare("VirtualParameters.*", {value: Date.now()});
+```
+
+This script tells GenieACS to refresh all VirtualParameters that have a last updated time of less than now. If you change "Date.now()" to 1, then the virtual parameters will only be refreshed 1 time.
+
+To execute the script, create a Preset to execute the "Refresh_VParams" provision.
