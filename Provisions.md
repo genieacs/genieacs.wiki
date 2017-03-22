@@ -170,7 +170,7 @@ value of a non-existing tag parameter to true will create it.
 
 ```javascript
 // Example: Remove "tag1", add "tag2", and read "tag3"
-declare("Tags.tag1",null, {value: false});
+declare("Tags.tag1", null, {value: false});
 declare("Tags.tag2", null, {value: true});
 let tag3 = declare("Tags.tag3", {value: 1});
 ```
