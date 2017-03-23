@@ -5,15 +5,16 @@ The script must be created in the <genieacs home>/config/ext/ directory. (you'll
 The script should consist of one or more functions, and exit using the provided callback. For example;
 
 ```javascript
-function getSIP(d, callback) {
-        let SIPParms = {
-			username: "48934567",
-			password: "bleah"
-		};
-        callback(null, SIPParms);
+function getCreds(args, callback) {
+  let result = {
+    username: "cpe",
+    password: args[0]
+  };
+
+  callback(null, result);
 }
 
-exports.getSIP = getSIP;
+exports.getManagementCreds = getCreds;
 ```
 
 The first parameter on the callback is an error value. Set this to something sensible to return an error to the provision script.
@@ -23,15 +24,11 @@ To call the above script, create a provision script which contains the instructi
 ```javascript
 ext("fileName","functionName","arg1",..."argn");
 ```
-script is the name of your extension script (excluding the .js suffix)  
-function is the function within your extension script  
-args are any arguments you want to pass  
-For example;  
+Example:
 ```javascript
-let serial = declare("DeviceID.SerialNumber", {value: 1});
-let response = ext("testext", "getSIP", serial.value[0]);
-declare("InternetGatewayDevice.ManagementServer.Username", {value: 1},
-  {value: response.username});
-declare("InternetGatewayDevice.ManagementServer.Password", {value: 1},
-  {value: response.password});
+let serial = declare("DeviceID.SerialNumber", {value: 1}).value[0];
+let response = ext("creds", "getManagementCreds", serial);
+
+declare("InternetGatewayDevice.ManagementServer.Username", {value: 1}, {value: response.username});
+declare("InternetGatewayDevice.ManagementServer.Password", {value: 1}, {value: response.password});
 ```
