@@ -29,6 +29,8 @@ Example:
 let serial = declare("DeviceID.SerialNumber", {value: 1}).value[0];
 let response = ext("creds", "getManagementCreds", serial);
 
-declare("InternetGatewayDevice.ManagementServer.Username", {value: 1}, {value: response.username});
-declare("InternetGatewayDevice.ManagementServer.Password", {value: 1}, {value: response.password});
+declare("InternetGatewayDevice.ManagementServer.Username", {value: 1},
+ {value: response.username});
+declare("InternetGatewayDevice.ManagementServer.Password", {value: 1},
+ {value: response.password});
 ```
