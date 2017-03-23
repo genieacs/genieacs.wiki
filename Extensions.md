@@ -5,10 +5,16 @@ The script must be created in the <genieacs home>/config/ext/ directory. (you'll
 The script should consist of one or more functions, and exit using the provided callback. For example;
 
 ```javascript
+const logger = require('../../lib/logger');
+
 function getCreds(args, callback) {
+  let serial = args[0];
+  //Logger functions are: info, warn, error
+  logger.info({message: 'Getting mgmt credentials', serial: serial}); //message is the only required argument
+
   let result = {
     username: "cpe",
-    password: args[0]
+    password: serial
   };
 
   callback(null, result);
@@ -18,13 +24,14 @@ exports.getManagementCreds = getCreds;
 ```
 
 The first parameter on the callback is an error value. Set this to something sensible to return an error to the provision script.
-You can call other functions or load other scripts from the same directory to perform complex functions. Any modules you install into genieacs can be used from the extension scripts. (For Example, ldapjs)
+
+You can call other functions or load other scripts from the same directory to perform complex functions. Any modules you install into GenieACS can be used from the extension script. Use `require` to use installed modules.
 
 To call the above script, create a provision script which contains the instruction;  
 ```javascript
 ext("fileName","functionName","arg1",..."argn");
 ```
-Example:
+Example provision script that calls an external module:
 ```javascript
 let serial = declare("DeviceID.SerialNumber", {value: 1}).value[0];
 let response = ext("creds", "getManagementCreds", serial);
