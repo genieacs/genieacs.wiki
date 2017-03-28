@@ -36,7 +36,7 @@ cp config/roles-sample.yml config/roles.yml
 cp config/users-sample.yml config/users.yml
 cp config/graphs-sample.json.erb config/graphs.json.erbls
 
-**And now make some files to start and stop all files in a TMUX Session: **
+**And now make some files to start and stop all files in a TMUX Session**
 
 cat << EOF > ./genieacs-start.sh
 #!/bin/sh
