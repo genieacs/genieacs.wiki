@@ -1,8 +1,8 @@
 Beside the installation guide on the main page, here is a guide to install GenieACS off a freshly installed Ubuntu 16.04 LTS.
 
-Prequisites and basic components
+**Prequisites and basic components**
 
-First you should update all components and install the following prequisites
+**First you should update all components and install the following perquisites**
 
 sudo apt-get update; sudo apt-get upgrade;
 sudo apt-get install redis-server mongodb npm build-essential ruby-bundler ruby-dev libsqlite3-dev
@@ -13,19 +13,19 @@ sudo ./nodesource_setup.sh
 sudo apt-get install nodejs
 sudo npm install libxmljs
 
-Install GenieACS itself:
+**Install GenieACS itself:**
 
 
 I installed GenieACS into my home directory.
 sudo npm install -g genieacs
 
-Next GenieACS-GUI
+**Next GenieACS-GUI**
 
 git clone https://github.com/zaidka/genieacs-gui
 cd genieacs-gui/
 bundle
 
-And create the config files
+**And create the config files**
 cp config/summary_parameters-sample.yml config/summary_parameters.yml
 cp config/index_parameters-sample.yml config/index_parameters.yml
 cp config/parameter_renderers-sample.yml config/parameter_renderers.yml
@@ -34,7 +34,7 @@ cp config/roles-sample.yml config/roles.yml
 cp config/users-sample.yml config/users.yml
 cp config/graphs-sample.json.erb config/graphs.json.erbls
 
-And now make some files to start and stop all files in a TMUX Session: 
+**And now make some files to start and stop all files in a TMUX Session: **
 
 cat << EOF > ./genieacs-start.sh
 #!/bin/sh
@@ -76,7 +76,7 @@ EOF
 chmod +x genieacs-start.sh genieacs-stop.sh
 
 
-After all those steps GenieACS and it's GUI should be installed properly and is ready for the first start.
+**After all those steps GenieACS and it's GUI should be installed properly and is ready for the first start.**
 
 ./genieacs-start.sh
 tmux attach -t genieacs
