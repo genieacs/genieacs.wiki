@@ -34,7 +34,7 @@ cp config/parameter_renderers-sample.yml config/parameter_renderers.yml
 cp config/parameters_edit-sample.yml config/parameters_edit.yml
 cp config/roles-sample.yml config/roles.yml
 cp config/users-sample.yml config/users.yml
-cp config/graphs-sample.json.erb config/graphs.json.erbls
+cp config/graphs-sample.json.erb config/graphs.json.erb
 rake db:migrate
 cd ..
 
