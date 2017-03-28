@@ -13,7 +13,7 @@ sudo ./nodesource_setup.sh
 sudo apt-get install nodejs
 sudo npm install libxmljs
 
-**Install GenieACS itself:**
+**Install GenieACS itself**
 
 
 I installed GenieACS into my home directory.
@@ -26,6 +26,8 @@ cd genieacs-gui/
 bundle
 
 **And create the config files**
+
+
 cp config/summary_parameters-sample.yml config/summary_parameters.yml
 cp config/index_parameters-sample.yml config/index_parameters.yml
 cp config/parameter_renderers-sample.yml config/parameter_renderers.yml
