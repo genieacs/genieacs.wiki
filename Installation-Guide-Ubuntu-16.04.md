@@ -35,6 +35,8 @@ cp config/parameters_edit-sample.yml config/parameters_edit.yml
 cp config/roles-sample.yml config/roles.yml
 cp config/users-sample.yml config/users.yml
 cp config/graphs-sample.json.erb config/graphs.json.erbls
+rake db:migrate
+cd ..
 
 **And now make some files to start and stop all files in a TMUX Session**
 
@@ -76,6 +78,7 @@ fi
 EOF
 
 chmod +x genieacs-start.sh genieacs-stop.sh
+
 
 
 **After all those steps GenieACS and it's GUI should be installed properly and is ready for the first start.**
