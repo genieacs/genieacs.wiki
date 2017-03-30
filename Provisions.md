@@ -10,6 +10,9 @@ done in a provision script. In fact, old configuration format is still supported
 mainly for backward compatibility and it is recommended to use provisions for
 all configuration.
 
+When executing a provision script through a preset, arguments to be passed to
+the script can be provided and will be available in the script in the _args_ array.
+
 # Built-in functions
 
 ### declare(path, timestamps, values)
