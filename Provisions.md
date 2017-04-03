@@ -200,7 +200,16 @@ declare("Reboot", null, {value: Date.now()});
 
 ### Downloads.
 
-TODO
+The Downloads subtree holds information about the last download command in Downloads.1.* like Download (timestamp), LastFileType, LastFileName and so on. The parameters FileType, FileName, TargetFileName and Download are writable and can be used to trigger a new download:
+
+```javascript
+declare("Downloads.[FileType:1 Firmware Upgrade Image]",
+        {path: 1}, {path: 1});
+declare("Downloads.[FileType:1 Firmware Upgrade Image].FileName",
+        {value: 1}, {value: "firmware-2017.01.tar"});
+declare("Downloads.[FileType:1 Firmware Upgrade Image].Download",
+        {value: 1}, {value: Date.now()});
+```
 
 ### VirtualParameters.
 
