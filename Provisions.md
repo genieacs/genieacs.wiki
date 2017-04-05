@@ -195,7 +195,7 @@ Works like Reboot parameter but for factory reset.
 
 ```javascript
 // Example: Default the device to factory settings
-declare("Reboot", null, {value: Date.now()});
+declare("FactoryReset", null, {value: Date.now()});
 ```
 
 ### Downloads.
