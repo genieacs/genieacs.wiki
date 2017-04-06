@@ -1,4 +1,4 @@
-This is a quick and complete guide to have GenieACS running in a clean install of an Ubuntu 14.04 Server using a **root account** (tested). Note that if you want to install in a 32-bit system, you'll have to modify the source, for example, of MongoDB.
+This is a quick and complete guide to have GenieACS v1.1.x running in a clean install of an Ubuntu 14.04 Server using a **root account** (tested). Note that if you want to install in a 32-bit system, you'll have to modify the source, for example, of MongoDB.
 
 ## 1. Install Node.js
 
@@ -17,18 +17,25 @@ The best-working Redis server is the one that is in the Ubuntu repositories:
 
 As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/):
 
-	apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
-	echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.2 multiverse" | tee /etc/apt/sources.list.d/mongodb-org-3.2.list
-	apt update
-	apt install -y mongodb-org
+    apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 0C49F3730359A14518585931BC711F9BA15703C6
+    echo "deb http://repo.mongodb.org/apt/debian jessie/mongodb-org/3.4 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list
+    apt update
+    apt install mongodb-org -y
+    mkdir -p /data/db
+    systemctl enable mongod.service
+    service mongod start
 
 ## 4. Install GenieACS
 
-    npm install -g genieacs
-    cp /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/Release/obj.target/xmljs.node /usr/local/lib/node_modules/genieacs/node_modules/libxmljs/build/xmljs.node
-    ln -s /usr/local/lib/node_modules/genieacs/ /
+    curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+    echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+    sudo apt update
+    sudo apt install yarn
+    yarn global add genieacs --prefix $INSTALL_BASE
+    cd /opt
+    ln -s /root/.config/yarn/global/node_modules/genieacs/ .
 
-The last command is to make a soft link, in order to have genieacs directory in the root (/) directory.
+The last command is to make a soft link, in order to have genieacs directory in the /opt directory.
 
 Or another way to install GenieACS is by cloning the GitHub repository:
 
@@ -58,14 +65,14 @@ Installation guide taken from [here](https://www.digitalocean.com/community/tuto
     echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bash_profile
     source ~/.bash_profile
 
-    rbenv install -v 2.3.1
-    rbenv global 2.3.1
+    rbenv install -v 2.3.4
+    rbenv global 2.3.4
     gem install bundler
     gem install rails
     rbenv rehash
     gem install json -v '1.8.3'
 
-Currently ruby version "2.3.1" is the latest tested option.
+Currently ruby version "2.3.4" is the latest tested option.
 
 Sometimes, while doing `gem install rails` it takes too much time. Patiently wait.
 
@@ -83,8 +90,8 @@ Easier option but not up-to-date
 
 As Zaid recommends [here](https://genieacs.com/docs/), but with some minor changes
 
-    cd /
-    git clone -b v1.0 https://github.com/zaidka/genieacs-gui
+    cd /opt/
+    git clone -b master https://github.com/zaidka/genieacs-gui
     cd genieacs-gui
 
     cp config/graphs-sample.json.erb config/graphs.json.erb
@@ -120,15 +127,15 @@ If you can not find the redis-server binary in /usr/bin, it will be in /home/bin
 
 In `/startup.sh` put the following commands:
 	
-	cd /genieacs-gui && /genieacs-gui/bin/rails s -b 0.0.0.0 -p 80
+	cd /genieacs-gui && /opt/genieacs-gui/bin/rails s -b 0.0.0.0 -p 80
 
 Which means, to open the webserver to any IP, listening on port 80
 
 Now, after a reboot, GenieACS should be ready in the navigator at http://Your.Server.IP
 ### Only if you selected Option A):
-In `/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
+In `/opt/genieacs-gui/bin/rails` change the first line. It then will seem equal as:
 
-    #!/root/.rbenv/versions/2.3.1/bin/ruby
+    #!/root/.rbenv/versions/2.3.4/bin/ruby
     begin
       load File.expand_path('../spring', __FILE__)
     rescue LoadError => e
@@ -142,14 +149,14 @@ If you don't change this line, rails app won't work
 
 ## 9. Optional Configuration
 
-* In order to remote updates to work, we must change the `FS_IP` in the file `/genieacs/config/config.json`.
+* In order to remote updates to work, we must change the `FS_IP` in the file `/opt/genieacs/config/config.json`.
 If the server have a public IP assigned, then put that public IP. Otherwise, if it's inside a private network, put the private IP of the server.
 
-* In this same file, under `DEBUG`, we can set it to `true`, and the logs from the CPEs will be written to files under the directory `/genieacs/debug/`.
+* In this same file, under `DEBUG`, we can set it to `true`, and the logs from the CPEs will be written to files under the directory `/opt/genieacs/debug/`.
 
-* We will have to change the default user/password of the GUI, that can be found in `/genieacs-gui/config/users.yml`. At the moment, we only have two roles, `admin` and `user`.
+* We will have to change the default user/password of the GUI, that can be found in `/opt/genieacs-gui/config/users.yml`. At the moment, we only have two roles, `admin` and `user`.
 
-* Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/genieacs-gui/app/assets/`. Tinker with them.
+* Also, if you want to change the logo, favicon, and some color schema, all of the files are found under `/opt/genieacs-gui/app/assets/`. Tinker with them.
 
 * It is recommended to install [Fail2Ban](http://www.fail2ban.org/wiki/index.php/Main_Page) in your server. Simply an `apt install fail2ban` will do. If you want to tinker, configuration files can be found under `/etc/fail2ban/`. The best option is to create a new file called `jail.local` with the features you need.
 
