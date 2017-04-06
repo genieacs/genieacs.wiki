@@ -2,10 +2,10 @@ This is a quick and complete guide to have GenieACS v1.1.x running in a clean in
 
 ## 1. Install Node.js
 
-As of [here](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ubuntu-14-04-server):
+Version v1.1.x of GenieACS is targeted at NodeJS v7.x:
 
-	apt update
-	apt -y install nodejs-legacy npm build-essential
+	curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+	sudo apt-get install -y nodejs build-essential
 	
 ## 2. Install Redis
 
@@ -21,17 +21,17 @@ As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/
     echo "deb http://repo.mongodb.org/apt/debian jessie/mongodb-org/3.4 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list
     apt update
     apt install mongodb-org -y
+
     mkdir -p /data/db
-    systemctl enable mongod.service
-    service mongod start
 
 ## 4. Install GenieACS
 
     curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
     echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
     sudo apt update
-    sudo apt install yarn
-    yarn global add genieacs --prefix $INSTALL_BASE
+    sudo apt install yarn -y
+
+    yarn global add genieacs --prefix /opt
     cd /opt
     ln -s /root/.config/yarn/global/node_modules/genieacs/ .
 
@@ -70,7 +70,7 @@ Installation guide taken from [here](https://www.digitalocean.com/community/tuto
     gem install bundler
     gem install rails
     rbenv rehash
-    gem install json -v '1.8.3'
+    #gem install json -v '1.8.3'
 
 Currently ruby version "2.3.4" is the latest tested option.
 
@@ -104,30 +104,32 @@ As Zaid recommends [here](https://genieacs.com/docs/), but with some minor chang
 
 
 ### If you selected Option A:
-    bundle update json
-    bundle exec rake db:migrate RAILS_ENV=development
+    bundle
+    rails db:migrate RAILS_ENV=development
 
 ### If you selected Option B:
     bundle
 
 ## 7. Installing Phusion Passenger
 
-(Not finished, continue with next point)Following the steps [here](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-passenger-and-apache-on-ubuntu-14-04), 
+(Not finished, continue with next point)[---](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-passenger-and-apache-on-ubuntu-14-04), 
 
 ## 8. Last scripts
 
 To have it running in the background at boot up, put the following in the Ubuntu `crontab` (Access to it via `crontab -e`).
 If you can not find the redis-server binary in /usr/bin, it will be in /home/bin/, so change it if you need it:
 
-	@reboot sh /startup.sh > /var/log/rails.log 2>&1 &
-	@reboot /usr/bin/redis-server > /var/log/redis-server.log 2>&1 &
-	@reboot /usr/local/bin/genieacs-cwmp >> /var/log/genieacs-cwmp.log 2>> /var/log/genieacs-cwmp-err.log
-	@reboot /usr/local/bin/genieacs-nbi >> /var/log/genieacs-nbi.log 2>> /var/log/genieacs-nbi-err.log
-	@reboot /usr/local/bin/genieacs-fs >> /var/log/genieacs-fs.log 2>> /var/log/genieacs-fs-err.log
+	@reboot /usr/bin/mongod > /var/log/mongod.log 2>&1
+	@reboot /usr/bin/redis-server > /var/log/redis-server.log 2>&1
+	@reboot /opt/bin/genieacs-cwmp > /var/log/genieacs-cwmp.log 2>&1
+	@reboot /opt/bin/genieacs-nbi > /var/log/genieacs-nbi.log 2>&1
+	@reboot /opt/bin/genieacs-fs > /var/log/genieacs-fs.log 2>&1
+	@reboot sh /startup.sh > /var/log/rails.log 2>&1
+
 
 In `/startup.sh` put the following commands:
 	
-	cd /genieacs-gui && /opt/genieacs-gui/bin/rails s -b 0.0.0.0 -p 80
+	cd /opt/genieacs-gui && /opt/genieacs-gui/bin/rails s -b 0.0.0.0 -p 80
 
 Which means, to open the webserver to any IP, listening on port 80
 
