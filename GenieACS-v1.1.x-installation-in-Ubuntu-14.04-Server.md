@@ -72,7 +72,7 @@ Installation guide taken from [here](https://www.digitalocean.com/community/tuto
     rbenv rehash
     #gem install json -v '1.8.3'
 
-Currently ruby version "2.3.4" is the latest tested option.
+Currently ruby version "2.3.4" is the latest tested option. If ruby fails to install at some point, make sure you have enough RAM.
 
 Sometimes, while doing `gem install rails` it takes too much time. Patiently wait.
 
