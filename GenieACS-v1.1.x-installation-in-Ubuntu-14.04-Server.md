@@ -26,6 +26,8 @@ As of [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/
 
 ## 4. Install GenieACS
 
+Using yarn:
+
     curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
     echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
     sudo apt update
