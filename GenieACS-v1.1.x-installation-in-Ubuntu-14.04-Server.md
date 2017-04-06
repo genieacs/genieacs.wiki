@@ -70,7 +70,6 @@ Installation guide taken from [here](https://www.digitalocean.com/community/tuto
     gem install bundler
     gem install rails
     rbenv rehash
-    #gem install json -v '1.8.3'
 
 Currently ruby version "2.3.4" is the latest tested option. If ruby fails to install at some point, make sure you have enough RAM.
 
