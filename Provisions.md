@@ -222,14 +222,16 @@ Common file types are:
 Combined with a preset that executes at **1 BOOT**, its possible to upgrade the firmware of a CPE when it reboots. By adding more entries to the config map below, its to support dozens of different CPEs without having to change the core code below.
 ```javascript
 let now = Date.now();
-let model = declare("InternetGatewayDevice.DeviceInfo.ModelName", {value: 1}).value[0];
+let model = declare("InternetGatewayDevice.DeviceInfo.ModelName",
+  {value: 1}).value[0];
 //Map the CPE model to the config file
 let cfgs = {
   'SR360n': '360_defaults.conf'
 };
 
 let lastConfigFile =
-  declare("Downloads.[FileType:3 Vendor Configuration File].FileName", {value: Date.now()})
+  declare("Downloads.[FileType:3 Vendor Configuration File].FileName",
+  {value: Date.now()})
 
 let configFile = cfgs[model];
 
