@@ -185,4 +185,4 @@ exports.connectionRequest = connectionRequest;
 
 In the default implementation, you can put just one pair of fixed credentials into it but it's a javascript file and you're free to implement any logic you need to provide the passwords.
 
-After making changes to the _config/auth.js_ file, remember to restart the NBI.
+After making changes to the _config/auth.js_ file, it is necessary to restart the NBI.
