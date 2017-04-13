@@ -219,7 +219,7 @@ Common file types are:
 5 Ringer File
 ```
 
-Combined with a preset that executes at _1 BOOT_, its possible to upgrade the firmware of a CPE when it reboots. By adding more entries to the config map below, its to support dozens of different CPEs without having to change the core code below.
+Combined with a preset that executes at **1 BOOT**, its possible to upgrade the firmware of a CPE when it reboots. By adding more entries to the config map below, its to support dozens of different CPEs without having to change the core code below.
 ```javascript
 let now = Date.now();
 let model = declare("InternetGatewayDevice.DeviceInfo.ModelName", {value: 1}).value[0];
@@ -228,7 +228,8 @@ let cfgs = {
   'SR360n': '360_defaults.conf'
 };
 
-let lastConfigFile = declare("Downloads.[FileType:3 Vendor Configuration File].FileName", {value: Date.now()})
+let lastConfigFile =
+  declare("Downloads.[FileType:3 Vendor Configuration File].FileName", {value: Date.now()})
 
 let configFile = cfgs[model];
 
@@ -245,9 +246,12 @@ if (lastConfigFile !== undefined && lastConfigFile.value !== undefined) {
 
 if (lastConfigFile !== configFile) {
   log('Upgrading config', {model: model, configFile: configFile});
-  declare("Downloads.[FileType:3 Vendor Configuration File]", {path: 1}, {path: 1});
-  declare("Downloads.[FileType:3 Vendor Configuration File].FileName", {value: 1}, {value: configFile});
-  declare("Downloads.[FileType:3 Vendor Configuration File].Download", {value: 1}, {value: now});
+  declare("Downloads.[FileType:3 Vendor Configuration File]",
+    {path: 1}, {path: 1});
+  declare("Downloads.[FileType:3 Vendor Configuration File].FileName",
+    {value: 1}, {value: configFile});
+  declare("Downloads.[FileType:3 Vendor Configuration File].Download",
+    {value: 1}, {value: now});
 }
 ```
 
