@@ -1,12 +1,12 @@
 Provisions are a new feature introduced in v1.1 to solve the problem of
-implementing a complex device provisioning work flow. A provision is a sandboxed
+implementing a complex device provisioning work flow. A provision is sandboxed
 Javascript code that is executed on a per device basis. Apart from a few
 built-in functions, the code is standard ES6 code executed in strict mode.
 
 Provisions are mapped to devices using presets. Note that the added performance
 overhead when using provisions as opposed to simple preset configuration is
 relatively small. Anything that can be done through preset configuration can be
-done in a provision script. In fact, old configuration format is still supported
+done in a provision script. In fact, the old configuration format is still supported
 mainly for backward compatibility and it is recommended to use provisions for
 all configuration.
 
@@ -19,10 +19,10 @@ the script can be provided and will be available in the script in the _args_ arr
 
 This function is for declaring parameter values to be set as well as constraints
 on how recent you'd like the parameter value (or other attributes) to have been
-refershed from the device. If the timestamp provided is lower than the timestamp
+refreshed from the device. If the timestamp provided is lower than the timestamp
 of the last time the value was read from the device then this function will
 return the last known value. Otherwise, it will fetch the current value from the
-device and return that in order to statisfy said time constraints.
+device and return that in order to satisfy said time constraints.
 
 The timestamp argument is an object where the key is the attribute name (i.e.
 value, object, writable, path) and the value is an integer value representing a
@@ -79,7 +79,7 @@ declare("Device.LANDevice.1.WLANConfiguration.1.SSID", null,
 
 ### clear(path, timestamp)
 
-This function invalidates the database copy of parameters (and thier child
+This function invalidates the database copy of parameters (and their child
 parameters) that match the given path and have a last refresh timestamp that is
 less than the given timestamp. The most obvious use for this function is to
 invalidate the database copy of the entire data model when the device is factory
@@ -153,9 +153,9 @@ instances is satisfied given the alias filter.
 In addition to the parameters exposed in the device's data model through TR-069,
 GenieACS has its own set of special parameters:
 
-### DeviceID.
+### DeviceID
 
-This parameter subtree includes the following read-only parameters:
+This parameter sub-tree includes the following read-only parameters:
 
     DeviceID.ID
     DeviceID.SerialNumber
@@ -163,7 +163,7 @@ This parameter subtree includes the following read-only parameters:
     DeviceID.OUI
     DeviceID.Manufacturer
 
-### Tags.
+### Tags
 
 The tags root parameter is used to expose device tags in the data model. Tags
 appear as child parameters that are writable and have a value of [true/false,
@@ -198,9 +198,9 @@ Works like Reboot parameter but for factory reset.
 declare("FactoryReset", null, {value: Date.now()});
 ```
 
-### Downloads.
+### Downloads
 
-The Downloads subtree holds information about the last download command in Downloads.1.* like Download (timestamp), LastFileType, LastFileName and so on. The parameters FileType, FileName, TargetFileName and Download are writable and can be used to trigger a new download:
+The Downloads sub-tree holds information about the last download command in Downloads.1.* like Download (timestamp), LastFileType, LastFileName and so on. The parameters FileType, FileName, TargetFileName and Download are writable and can be used to trigger a new download:
 
 ```javascript
 declare("Downloads.[FileType:1 Firmware Upgrade Image]",
@@ -210,7 +210,50 @@ declare("Downloads.[FileType:1 Firmware Upgrade Image].FileName",
 declare("Downloads.[FileType:1 Firmware Upgrade Image].Download",
         {value: 1}, {value: Date.now()});
 ```
+Common file types are:
+```
+1 Firmware Upgrade Image
+2 Web Content
+3 Vendor Configuration File
+4 Tone File
+5 Ringer File
+```
 
-### VirtualParameters.
+Combined with a preset that executes at _1 BOOT_, its possible to upgrade the firmware of a CPE when it reboots. By adding more entries to the config map below, its to support dozens of different CPEs without having to change the core code below.
+```javascript
+let now = Date.now();
+let model = declare("InternetGatewayDevice.DeviceInfo.ModelName", {value: 1}).value[0];
+//Map the CPE model to the config file
+let cfgs = {
+  'SR360n': '360_defaults.conf'
+};
 
-TODO
+let lastConfigFile = declare("Downloads.[FileType:3 Vendor Configuration File].FileName", {value: Date.now()})
+
+let configFile = cfgs[model];
+
+if (!configFile) {
+  //log('No config for CPE', {model: model, cfgs: cfgs});
+  return;
+}
+
+if (lastConfigFile !== undefined && lastConfigFile.value !== undefined) {
+  lastConfigFile = lastConfigFile.value[0];
+} else {
+  lastConfigFile = null;
+}
+
+if (lastConfigFile !== configFile) {
+  log('Upgrading config', {model: model, configFile: configFile});
+  declare("Downloads.[FileType:3 Vendor Configuration File]", {path: 1}, {path: 1});
+  declare("Downloads.[FileType:3 Vendor Configuration File].FileName", {value: 1}, {value: configFile});
+  declare("Downloads.[FileType:3 Vendor Configuration File].Download", {value: 1}, {value: now});
+}
+```
+
+When the CPE has finished downloading the config file, it will send a **7 TRANSFER COMPLETE** event. Create a preset that triggers on that event which fires off a different provision script. In this new provision script put:
+```javascript
+declare("Reboot", null, {value: Date.now()});
+```
+
+This will cause the CPE to reboot after downloading the updated config file.
