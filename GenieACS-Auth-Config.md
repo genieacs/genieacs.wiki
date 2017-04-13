@@ -13,8 +13,8 @@ Currently authentication to the ACS side (from CPE) is not implemented, yet. Gen
 
 For this workaround it is only possible to make a auth with username/password the deviceid will not be checked! The genieacs services will be bind to the local interface "127.0.0.1". To use https for File Ddownload "FS_SSL" must be set to true to send the download request to the cpe with an https url enabled.
 
-Edit genieacs config
-<pre>
+Edit _genieacs/config/config.json_
+```javascript
 {
   "MONGODB_CONNECTION_URL" : "mongodb://127.0.0.1/genieacs",
   "REDIS_PORT" : "6379",
@@ -25,12 +25,12 @@ Edit genieacs config
   "NBI_PORT" : 7557,
   "FS_INTERFACE" : "127.0.0.1",
   "FS_PORT" : 7567,
-  "FS_IP" : "tr069.tdt.de",
+  "FS_HOSTNAME" : "tr069.tdt.de",
   "FS_SSL" : true,
   "LOG_INFORMS" : true,
   "DEBUG" : false
 }
-</pre>
+```
 Bind genieacs-gui to inteface and port 
 <pre>
 ./genieacs-gui-trunk/bin/rails s -p 8080 -b 127.0.0.1
