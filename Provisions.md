@@ -149,15 +149,13 @@ Note the wildcard at the end of the parameter path.
 It is also possible to use alias filters as the last path segment which will ensure the declared number of instances is satisfied given the alias filter:
 
 ```javascript
-declare('InternetGatewayDevice.X_BROADCOM_COM_IPAddrAccCtrl.X_BROADCOM_COM_IPAddrAccCtrlListCfg.[SourceIPAddress:192.168.1.0].SourceIpAddress',
-{value: Date.now()}, {value: '192.168.1.0'});
-declare('InternetGatewayDevice.X_BROADCOM_COM_IPAddrAccCtrl.X_BROADCOM_COM_IPAddrAccCtrlListCfg.[SourceIPAddress:192.168.1.0].SourceNetMask',
-{value: Date.now()}, {value: '255.255.255.0'});
+declare(
+  "InternetGatewayDevice.X_BROADCOM_COM_IPAddrAccCtrl.X_BROADCOM_COM_IPAddrAccCtrlListCfg.[SourceIPAddress:192.168.1.0,SourceNetMask:255.255.255.0]",
+  {path: now}, {path: 1});
+declare(
+  "InternetGatewayDevice.X_BROADCOM_COM_IPAddrAccCtrl.X_BROADCOM_COM_IPAddrAccCtrlListCfg.[SourceIPAddress:172.16.12.0,SourceNetMask:255.255.0.0]",
+  {path: now}, {path: 1});
 
-declare('InternetGatewayDevice.X_BROADCOM_COM_IPAddrAccCtrl.X_BROADCOM_COM_IPAddrAccCtrlListCfg.[SourceIPAddress:172.24.77.3].SourceIpAddress',
-{value: Date.now()}, {value: '172.24.77.3'});
-declare('InternetGatewayDevice.X_BROADCOM_COM_IPAddrAccCtrl.X_BROADCOM_COM_IPAddrAccCtrlListCfg.[SourceIPAddress:172.24.77.3].SourceNetMask',
-{value: Date.now()}, {value: '255.255.255.255'});
 ```
 
 # Special GenieACS parameters
