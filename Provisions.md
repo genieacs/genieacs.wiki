@@ -41,7 +41,7 @@ an array of [value, type] as the parameter type is already known.
 
 - *writable*: boolean
 
- The meaning of this attribute can very depending on the
+ The meaning of this attribute can vary depending on the
 type of the parameter. In the case of regular parameter, it indicates whether
 or not the value is writable. In the case of objects, it indicates whether or
 not it's possible to add new object instances. In the case of object instances,
