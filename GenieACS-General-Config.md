@@ -16,7 +16,7 @@ _config.json_ acts as the main configuration file and is stored in _/path_to_gen
   "LOG_INFORMS" : true,
   "IGNORE_XML_NAMESPACES" : true,
   "LIBXMLJS_OPTIONS" : {"recover" : true},
-  "DEBUG_DEVICES" : {"00AABB-PRODUCT_CLASS-123456789" : true}
+  "DEBUG" : true
 }
 </pre>
 
@@ -80,8 +80,8 @@ See the table for a more detailled description:
         <td width="75%">Specifies if INFORM are to be logged</td>
     </tr>
     <tr>
-        <td>DEBUG_DEVICES</td>
-        <td width="75%">Activates a protocol dump for a specified cpe. Resulting .dump files can be found in <i>debug</i> folder<br><br>To activate a dump for a certain device, you insert a string, consisting of OUI-ProductClass-Serial Number, within the curly brackets and set it either <i>true</i> or <i>false</i>. As an example<br><br> <i>"DEBUG_DEVICES" : {"00AA11-VDSLCPE-123456789" : true}</i><br><br>If multiple dump files (for different devices) are to be created, you have to insert a string for each device, for example <br><br> <i>"DEBUG_DEVICES" : {"00AA11-VDSLCPE-123456789" : true , "AABBCC-ADSLCPE-987654321" : true}</i> </td>
+        <td>DEBUG</td>
+        <td width="75%">Activates a protocol dump for a specified cpe. Resulting .dump files can be found in <i>debug</i> folder<br><br>To activate a dump for individual devices, use the format DEBUG-&lt;device ID&gt;. As an example<br><br> <i>"DEBUG-00AA11-VDSLCPE-123456789" : true</i></td>
     </tr>
     <tr>
         <td>IGNORE_XML_NAMESPACES</td>
