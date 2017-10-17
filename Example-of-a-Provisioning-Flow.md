@@ -1,6 +1,7 @@
 Thanks to Dan for the scripts. This is how he implemented the flow. He posted it on the mailing list, in 6th September 2017.
 
 >This is the provision script I use. This script checks for a "Provisioned" tag on the CPE, if the CPE has the Provisioned tag, then the script returns. At the end of the script, the Provisioned tag is set. This script is kicked off by a preset which has the following preconditions: Tags != Provisioned, Tags == Routed. Our CPEs can be in one of two states, Routed or Bridged.
+
 >Data is returned to the provisioning script from an external script (line 18). The external script interfaces with our subscriber management system which returns the username and password for the given CPE, as well as Wi-Fi and DHCP settings (we don't allow customers access to the CPE and require them to do all configuration through our portal which stores the Wi-Fi and DHCP settings (with the passphrase stored encrypted).
 
 # Provisioning script
@@ -150,7 +151,7 @@ Thanks to Dan for the scripts. This is how he implemented the flow. He posted it
 
 
 # External script
-### Lives in genieacs/config/ext/cpe-config.js
+#### Lives in genieacs/config/ext/cpe-config.js
 
     const API_URL = process.env.API_URL || 'https://your-host.com/api';
     const url = require("url");
