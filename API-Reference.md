@@ -32,6 +32,17 @@ Search for items in database (e.g. devices, tasks, presets, files). Returns a JS
         
         curl -i 'http://localhost:7557/devices/?query=%7B%22InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.MACAddress%22%3A%2220:2B:C1:E0:06:65%22%7D'
 
+* Search for devices which have not sent an inform in the last 7 days.
+
+        # query={
+        #    "_lastInform" :
+        #       {
+        #           "$lt" : "2017-12-11 13:16:23 +0000"
+        #       }
+        # }
+        
+        curl -i 'http://localhost:7557/devices/?query=%7B%22_lastInform%22%3A%7B%22%24lt%22%3A%222017-12-11%2013%3A16%3A23%20%2B0000%22%7D%7D
+
 * Show pending tasks for a given device:
 
         # query={"device":"202BC1-BM632w-0000000"}
