@@ -8,9 +8,9 @@ for more details and examples. The only differences between the scripts of
 provisions and virtual parameters are:
 
 - Virtual parameter scripts don't have the variable *args*.
-- Virtual parameter scripts have the variables *timestamps* and *values*. These
+- Virtual parameter scripts have the variables *TIMESTAMPS* and *VALUES*. These
 variables are objects where the key is the attribute name and the value is the
-declared threshold timestamp, or in the case of *values*, the value being set.
+declared threshold timestamp, or in the case of *VALUES*, the value being set.
 - Virtual parameter scripts must return an object containing the attributes
 of this parameter.
 
@@ -56,6 +56,30 @@ else {
   return {writable: true, value: [v, "xsd:string"]};
 }
 ```
+
+```javascript
+// Example: Create an editable virtual parameter for WPA passphrase
+let m = "";
+if (VALUES.value) {
+   m = VALUES.value[0];
+   declare("Device.WiFi.AccessPoint.1.Security.KeyPassphrase", null, {value: m});
+   declare("InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.KeyPassphrase", null, {value: m});
+}
+else {
+   let d = declare("Device.WiFi.AccessPoint.1.Security.KeyPassphrase", {value: Date.now()});
+   let igd = declare("InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.KeyPassphrase", {value: Date.now()});
+
+   if (d.size) {
+     m = d.value[0];
+   }
+   else if (igd.size) {
+     m = igd.value[0];  
+   }
+}
+
+return {writable: true, value: [m, "xsd:string"]};
+```
+
 
 Creating a Virtual Parameter does not automatically add the parameter to the parameter list for a device. To do this, a provisioning script will need to be created to refresh the values. Call this provisioning script "Refresh_VParams"
 
