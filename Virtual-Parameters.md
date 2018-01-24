@@ -60,7 +60,7 @@ else {
 ```javascript
 // Example: Create an editable virtual parameter for WPA passphrase
 let m = "";
-if (VALUES.value) {
+if (VALUES && VALUES.value) {
    m = VALUES.value[0];
    declare("Device.WiFi.AccessPoint.1.Security.KeyPassphrase", null, {value: m});
    declare("InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.KeyPassphrase", null, {value: m});
