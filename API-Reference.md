@@ -111,6 +111,17 @@ Delete the given task.
     curl -i 'http://localhost:7557/tasks/5403908ef28ea3a25c138adc' -X DELETE
 
 
+## DELETE /faults/\<fault_id\>
+
+Delete the given fault.
+
+*fault_id*: The ID of the fault as returned by 'GET /faults' request. The ID format is "\<device_id\>:\<channel\>".
+
+### Example
+
+    curl -i 'http://localhost:7557/faults/202BC1-BM632w-0000000:default' -X DELETE
+
+
 ## POST /devices/\<device_id\>/tags/\<tag\>
 
 Assign a tag to a device. Has no effect if such tag already exists.
