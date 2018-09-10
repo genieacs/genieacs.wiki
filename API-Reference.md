@@ -4,6 +4,13 @@ For reference on search query format, refer to MongoDB queries.
 
 The examples below are done using curl for simplicity and ease of testing. Query parameters are URL-encoded, but non encoded params are included as a comment for reference. The examples assume genieacs-nbi is running locally and listening to the default NBI port (7557).
 
+The following genieacs resources can be R/W accessed:
+* /devices/
+* /tasks/    (on /devices/ resource)
+* /tags/     (on /devices/ resource)
+* /presets/
+* /provisions/
+* /files/
 
 # Functions
 
