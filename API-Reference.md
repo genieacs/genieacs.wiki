@@ -316,4 +316,9 @@ The configuration is how to configure the device that matches a precondition. Th
               value: "300" },
            { type: "delete_object", name: "object_parent", object: "object_name"},
            { type: "add_object", name: "object_parent", object: "object_name"},
+           { type : "provision", name : "YourProvisionName"},
     ] 
+
+The configuration type "provision" refers to the Provision resource. In the above example, if this preset is triggered by an incoming device inform message, then the provision named "YourProvisionName" will be called.
+
+
