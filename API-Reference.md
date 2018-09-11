@@ -8,6 +8,7 @@ The following genieacs resources can be R/W accessed:
 * /devices/
 * /tasks/    (on /devices/ resource)
 * /tags/     (on /devices/ resource)
+* /faults/
 * /presets/
 * /provisions/
 * /files/
