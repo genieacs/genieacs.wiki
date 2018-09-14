@@ -130,6 +130,17 @@ Delete the given fault.
     curl -i 'http://localhost:7557/faults/202BC1-BM632w-0000000:default' -X DELETE
 
 
+## DELETE /devices/\<device_id\>
+
+Delete the given device.
+
+### Example
+
+        curl -X DELETE -i 'http://localhost:7557/devices/202BC1-BM632w-000001'
+
+  Note that the device will be registered again in the ACS the next time it connects to genieacs, for instance, on the next PERIODIC event.
+
+
 ## POST /devices/\<device_id\>/tags/\<tag\>
 
 Assign a tag to a device. Has no effect if such tag already exists.
