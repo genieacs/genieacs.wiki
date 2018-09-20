@@ -12,6 +12,7 @@ The following genieacs resources can be R/W accessed:
 * /presets/
 * /provisions/
 * /files/
+* /ping/
 
 # Functions
 
