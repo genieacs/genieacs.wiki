@@ -335,3 +335,23 @@ The configuration is how to configure the device that matches a precondition. Th
 The configuration type "provision" refers to the Provision resource. In the above example, if this preset is triggered by an incoming device inform message, then the provision named "YourProvisionName" will be called.
 
 
+# Provisions
+
+A provision is triggered by a given preset.
+A provision is defined by the provision name and the javascript code to perform the actions.
+
+## Create a provision
+
+The provision javascript is input in the http body of the put request.
+
+    curl -X PUT -i 'http://localhost:7557/provisions/mynewprovision' --data 'log("Provision started at " + now);'
+
+## Delete a provision
+
+    curl -X DELETE -i 'http://localhost:7557/provisions/mynewprovision'
+
+## Get provisions
+
+You can get all provisions.
+
+    curl -X GET -i 'http://localhost:7557/provisions/'
