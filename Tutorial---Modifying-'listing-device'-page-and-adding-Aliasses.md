@@ -29,9 +29,9 @@ To add Aliasses accessible to use under the <strong>device</strong> and <strong>
 Here is a snippit of the file:
 <pre>
 ...
-"_lastInform" : {"alias" : "summary.lastInform", "type" : "date"},
-  "_lastBoot" : {"alias" : "summary.lastBoot", "type" : "date"},
-  "_lastBootstrap" : {"alias" : "summary.lastBootstrap", "type" : "date"},
+  "_lastInform" :             {"alias" : "summary.lastInform",    "type" : "date"},
+  "_lastBoot" :               {"alias" : "summary.lastBoot",      "type" : "date"},
+  "_lastBootstrap" :          {"alias" : "summary.lastBootstrap", "type" : "date"},
   "_deviceId._SerialNumber" : {"alias" : "summary.serialNumber"},
   "_deviceId._ProductClass" : {"alias" : "summary.productClass"},
   "InternetGatewayDevice.WANDevice./^\\d+$/.WANConnectionDevice./^\\d+$/.WANIPConnection./^\\d+$/.MACAddress" : {"alias" : "summary.mac", "type" : "mac"},
