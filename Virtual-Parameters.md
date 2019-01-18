@@ -41,7 +41,7 @@ else if (igd.size) {
   }  
 }
 
-return {writable: false, value: [m, "xsd:string"]};
+return {_writable: false, value: [m, "xsd:string"]};
 ```
 
 ```javascript
@@ -49,11 +49,11 @@ return {writable: false, value: [m, "xsd:string"]};
 let serial = declare("DeviceID.SerialNumber", {value: 1});
 if (values.value) {
   ext("example-ext", "set", serial.value[0], values.value[0]);
-  return {writable: true, value: [values.value[0], "xsd:string"]};
+  return {_writable: true, value: [values.value[0], "xsd:string"]};
 }
 else {
   let v = ext("example-ext", "get", serial.value[0]);
-  return {writable: true, value: [v, "xsd:string"]};
+  return {_writable: true, value: [v, "xsd:string"]};
 }
 ```
 
@@ -77,7 +77,7 @@ else {
    }
 }
 
-return {writable: true, value: [m, "xsd:string"]};
+return {_writable: true, value: [m, "xsd:string"]};
 ```
 
 
