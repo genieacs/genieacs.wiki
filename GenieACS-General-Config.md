@@ -81,7 +81,7 @@ See the table for a more detailled description:
     </tr>
     <tr>
         <td>DEBUG</td>
-        <td width="75%">Activates a protocol dump for a specified cpe. Resulting .dump files can be found in <i>debug</i> folder<br><br>To activate a dump for individual devices, use the format DEBUG-&lt;device ID&gt;. As an example<br><br> <i>"DEBUG-00AA11-VDSLCPE-123456789" : true</i></td>
+        <td width="75%">Boolean. Logs the request/response from the CWMP process to/from the CPE. Resulting .dump files can be found in <i>genieacs/debug</i> folder.<br><br>To activate a dump for individual devices, use the format DEBUG-&lt;device ID&gt;. As an example<br><br> <i>"DEBUG-00AA11-VDSLCPE-123456789" : true</i></td>
     </tr>
     <tr>
         <td>IGNORE_XML_NAMESPACES</td>
@@ -92,8 +92,12 @@ See the table for a more detailled description:
         <td width="75%">If set to <i>true</i>, it allows parsing XML even when the charset isn't UTF8 and values contain characters like <b>�a^X*V�^R�^]�</b>. This might be needed, when the genieacs-cwmp worker shows an error like this <i>Error: PCDATA invalid Char value 29</i></td>
     </tr>
     <tr>
-        <td>GET_PARAMETER_NAMES_DEPTH_THRESHOLD</td>
-        <td>This will make the ACS fetch parameters in multiple requests which would make the CPE respond sooner for each request. Set this value to 2 if you have timeout issues with the CPE.</td>
+        <td>GPN_NEXT_LEVEL</td>
+        <td width="75%">This will make the ACS fetch parameters in multiple requests which would make the CPE respond sooner for each request. Set this value to 2 if you have timeout issues with the CPE.</td>
+    </tr>
+    <tr>
+        <td>GPV_BATCH_SIZE</td>
+        <td width="75%">Defaults to 32. Set to a lower value if you encounter session timeouts with CPEs.</td>
     </tr>
     <tr>
         <td>SESSION_TIMEOUT</td>
