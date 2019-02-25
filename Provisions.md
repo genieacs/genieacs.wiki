@@ -13,6 +13,8 @@ all configuration.
 When executing a provision script through a preset, arguments to be passed to
 the script can be provided and will be available in the script in the _args_ array.
 
+Please note, provision scripts will execute multiple times until GenieACS detects no more changes. This is normal behavior.
+
 # Built-in functions
 
 ### declare(path, timestamps, values)
