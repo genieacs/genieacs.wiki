@@ -8,5 +8,5 @@ You will find all the instructions in this repository: https://github.com/DrumSe
 
 The container is also uploaded to DockerHub: https://cloud.docker.com/repository/docker/drumsergio/genieacs
 
-Hope you, developers, engineers, networking guys... like it.
+Hope you, developers, engineers, networking guys... like it. Let's improve it together!
 
