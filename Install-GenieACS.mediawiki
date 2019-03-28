@@ -1,10 +1,9 @@
 '''Installation'''
 
-This segment of the wiki contains all installation-related information. Tutorials for different plattforms are given and things you have to be careful about, while installing the GenieACS suite.
+This segment of the wiki contains all installation-related information. Tutorials for different platforms are given and things you have to be careful about while installing the GenieACS suite.
 
-There are three options to install GenieACS. The latest of them it's the most maintained.
+There are some options to install GenieACS. The latest of them it's the most maintained.
 
-1. [https://github.com/zaidka/genieacs#getting-started Installation]<br/>
-2. [[Installation Ubuntu|Installation guide Ubuntu 14.04]]<br/>
-3. [https://github.com/zaidka/genieacs/wiki/Installation-in-Ubuntu-14.04-Server Detailed installation guide in order to tinker GenieACS in an Ubuntu 14.04 Server]<br/>
-4. [https://github.com/zaidka/genieacs/wiki/Installation-in-Debian-8.6 Installation in Debian 8.6]<br/>
+1. [https://github.com/zaidka/genieacs#getting-started Official Installation]<br/>
+2. [https://github.com/zaidka/genieacs/wiki/Installation-in-Debian-8.6 Installation in Debian 8.6]<br/>
+3. [https://github.com/genieacs/genieacs/wiki/Docker-Installation-with-Docker-Compose Docker installation with Docker Compose]<br/>
