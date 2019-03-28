@@ -1,4 +1,4 @@
-Hello, I am Sergio Fernández @ acsdesk@protonmail.com , Telecommunications Engineer working with GenieACS since early 2015.
+Hello, I am Sergio Fernández @ acsdesk@protonmail.com, Telecommunications Engineer working with GenieACS since early 2015.
 
 I decided to publish this guide as I know that there are ISPs investing a lot of time and money for these building scripts. Another thing to take into account is that all the guides written here are outdated, and some installations in ISPs are poorly deployed. 
 
