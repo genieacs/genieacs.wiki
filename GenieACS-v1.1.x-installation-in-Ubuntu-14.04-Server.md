@@ -210,3 +210,6 @@ So that after reboot, they are ready. In order to see the logs in the page http:
 * If, after a reboot, the GUI doesn't work, open `/var/log/rails.log` and see if the last line show as "Exiting". If this is happening, this means that the server is failing to start. To solve it, kill the proccess with the `pid` found in the file `/genieacs-gui/tmp/pids/server.pid`. Then reboot.
 
 * If you can't upload a "big" file to your CPE, even when changing the FS_IP as mentioned earlier, sometimes it's a problem of low availability of RAM. Add more RAM to your server to see if it helps.
+
+* If you have a rails migration error in step 6: check rails version.  Since Rails 5, you’ll have to specify the version: ActiveRecord::Migration[5.1] (assuming version 5.1) [here](https://stackoverflow.com/questions/44414377/why-is-my-rails-dbmigrate-not-working). To solve this, add the version value to files in /opt/genieacs-gui/db/migrate/
+
