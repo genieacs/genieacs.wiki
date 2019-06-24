@@ -211,4 +211,4 @@ So that after reboot, they are ready. In order to see the logs in the page http:
 
 * If you can't upload a "big" file to your CPE, even when changing the FS_IP as mentioned earlier, sometimes it's a problem of low availability of RAM. Add more RAM to your server to see if it helps.
 
-* If you have a rails migration error in step 6: check rails version.  Since Rails 5, you’ll have to add the version in the _ActiveRecord::Migration_ parameter by edtintig the files within _/opt/genieacs-gui/db/migrate/_. Assuming version 5.1, change the parameter to _ActiveRecord::Migration[5.1]_  ie.[here](https://stackoverflow.com/questions/44414377/why-is-my-rails-dbmigrate-not-working).
+* If you have a rails migration error in step 6: check rails version.  Since Rails 5, you’ll have to add the version in the `ActiveRecord::Migration_ parameter` by edtintig the files within `/opt/genieacs-gui/db/migrate/`. Assuming version 5.1, change the parameter to `ActiveRecord::Migration[5.1]`  ie.[here](https://stackoverflow.com/questions/44414377/why-is-my-rails-dbmigrate-not-working).
