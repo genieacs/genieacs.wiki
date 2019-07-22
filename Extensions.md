@@ -1,4 +1,4 @@
-Extensions are a way to allow you to incorporate custom code into you GenieACS provisioning process. An extension is a custom piece of Javascript which can be called from your provisioning script.
+Extensions are a way to allow you to incorporate custom code into your GenieACS provisioning process. An extension is a custom piece of Javascript which can be called from your provisioning script.
 
 The script must be created in the <genieacs home>/config/ext/ directory. (you'll have to create the /ext/ directory)
 
