@@ -52,7 +52,7 @@ The only thing to take into account is that if you follow the last way to instal
 
 ## 5. Install Ruby, Bundler, Rails for the GenieACS GUI install
 
-### Option A) Via rbenv
+### Option A) Via rbenv (recommended)
 
 We are going to use ruby, and the best way to manage ruby installations (for me) is via rbenv (Even if you're not going to develop anything in GenieACS). So let's install it! 
 Installation guide taken from [here](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-14-04) 
