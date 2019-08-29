@@ -6,4 +6,4 @@ There are some options to install GenieACS. The latest of them it's the most mai
 
 1. [https://github.com/zaidka/genieacs#getting-started Official Installation]<br/>
 2. [https://github.com/zaidka/genieacs/wiki/Installation-in-Debian-8.6 Installation in Debian 8.6]<br/>
-3. [https://github.com/genieacs/genieacs/wiki/Docker-Installation-with-Docker-Compose GenieACS 1.2 - Docker Compose installation on Debian and CentOS]<br/>
+3. [https://github.com/genieacs/genieacs/wiki/Docker-Installation-with-Docker-Compose GenieACS 1.2 - Docker Compose installation on Debian 10 and CentOS 7]<br/>
