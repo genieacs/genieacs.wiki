@@ -106,7 +106,7 @@ provisioning work flow.
 ### ext(file, function, arg1, arg2, ...)
 
 Execute an extension script and return the result. The first argument is the
-script filename and the sector argument is the function name within that script.
+script filename and the second argument is the function name within that script.
 Any remaining arguments will be passed to that function. See [Extensions](https://github.com/zaidka/genieacs/wiki/Extensions) for more details.
 
 # Path format
