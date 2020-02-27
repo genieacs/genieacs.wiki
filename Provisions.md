@@ -220,8 +220,6 @@ declare("FactoryReset", null, {value: Date.now()});
 
 The Downloads sub-tree holds information about the last download command in Downloads.1.* like Download (timestamp), LastFileType, LastFileName and so on. The parameters FileType, FileName, TargetFileName and Download are writable and can be used to trigger a new download:
 
-_Note: If the device has initiated a download before, you will need to set the timestamp to either `null` or `Date.now()`_
-
 ```javascript
 declare("Downloads.[FileType:1 Firmware Upgrade Image]",
         {path: 1}, {path: 1});
@@ -230,6 +228,9 @@ declare("Downloads.[FileType:1 Firmware Upgrade Image].FileName",
 declare("Downloads.[FileType:1 Firmware Upgrade Image].Download",
         {value: 1}, {value: Date.now()});
 ```
+
+_Note: If the device has initiated a download before, you will need to set the timestamp to either `null` or `{value: Date.now()}`_
+
 Common file types are:
 ```
 1 Firmware Upgrade Image
