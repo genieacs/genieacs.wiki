@@ -9,6 +9,10 @@ _InternetGatewayDevice.ManagementServer.Password_
 
 Currently authentication to the ACS side (from CPE) is not implemented, yet. GenieACS will accept any incomming connection via HTTP/HTTPS and respond to it. This is a feature which will be implemented in the (near) future though. A workaround is to use nginx for auth from cpe to the acs side.
 
+### CPE to ACS in version 1.2.0
+
+Go to Admin tab, then click Config at the right sidebar. Add new config `cwmp.auth` with value `AUTH("acs-username", "acs-password")`. Change the `acs-username` and `acs-password` accordingly.
+
 ### CPE to ACS with nginx and ssl
 
 For this workaround it is only possible to make a auth with username/password the deviceid will not be checked! The genieacs services will be bind to the local interface "127.0.0.1". To use https for File Ddownload "FS_SSL" must be set to true to send the download request to the cpe with an https url enabled.
