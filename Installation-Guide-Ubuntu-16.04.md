@@ -6,7 +6,7 @@ Beside the installation guide on the main page, here is a guide to install Genie
 
 ```bash
 sudo apt-get update
-sudo apt-get upgrade
+sudo apt-get dist-upgrade
 sudo apt-get install redis-server mongodb build-essential ruby-bundler ruby-dev libsqlite3-dev
 cd ~
 curl -sL https://deb.nodesource.com/setup_10.x | bash -
