@@ -36,7 +36,7 @@ else
   tmux split-window
   tmux send-keys 'genieacs-fs' 'C-m'
   tmux split-window
-  tmux send-keys 'genieacs-ui --ui-jwt-secret changeme' 'C-m '
+  tmux send-keys 'genieacs-ui --ui-jwt-secret changeme' 'C-m'
   tmux select-layout tiled 2>/dev/null
   tmux rename-window 'GenieACS'
 
