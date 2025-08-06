@@ -4,7 +4,7 @@ First ensure your system is up to date and install the required dependencies:
 
 ```bash
 sudo apt-get update -y
-sudo apt install -y apt-transport-https npm
+sudo apt install -y apt-transport-https npm curl
 ```
 
 ## Install MongoDB
@@ -33,6 +33,12 @@ Create directory to save extensions and environment file:
 ```bash
 sudo mkdir -p /opt/genieacs/ext
 sudo chown genieacs:genieacs /opt/genieacs/ext
+```
+Create directory to save log files:
+```bash
+sudo mkdir -p /var/log/genieacs/
+sudo touch /var/log/genieacs/genieacs-{cwmp-access.log,fs-access.log,ui-access.log,nbi-access.log}
+sudo chown genieacs:genieacs /var/log/genieacs/genieacs-{cwmp-access.log,fs-access.log,ui-access.log,nbi-access.log}
 ```
 Create the environment configuration file:
 ```bash
