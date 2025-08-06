@@ -148,6 +148,6 @@ sudo systemctl enable --now genieacs-{cwmp,fs,ui,nbi}
 ## Access GenieACS UI
 Retrieve the server IP address and access GenieACS UI:
 ```bash
-IPv4=$(ip -4 addr show enp1s0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}')
+IPv4=$(ip -4 addr show | grep -oP '(?<=inet\s)\d+(\.\d+){3}' | grep -v '127.0.0.1')
 echo "#### GenieACS UI access: http://$IPv4:3000 ####"
 ```
